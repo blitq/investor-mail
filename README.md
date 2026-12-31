@@ -4,11 +4,11 @@ Strona do przygotowywania w domyślnej poczcie próśb o papierowe raporty spó�
 
 ## Uruchomienie
 
-Pobierz plik `Investor-Mail-SP500.html` z [najnowszego wydania na GitHubie](https://github.com/blitq/investor-mail/releases/latest) i otwórz go w przeglądarce. Strona działa także offline. Aby zbudować ją ze źródeł, uruchom `python3 web/build.py Investor-Mail-SP500.html`.
+Pobierz paczkę `Investor-Mail-self-host.zip` z [najnowszego wydania na GitHubie](https://github.com/blitq/investor-mail/releases/latest). Rozpakuj ją i otwórz `index.html` lub wgraj pliki na własny hosting statyczny. Szczegóły są w [instrukcji hostingu i importu](web/hosting.md).
 
-Wyszukaj spółkę po nazwie lub tickerze. Podaj adres pocztowy potrzebny do wysyłki raportów i kliknij „Otwórz w poczcie”. Jeśli Apple Mail jest domyślną aplikacją pocztową, otworzy gotową wiadomość. Możesz też skopiować jej treść. Dane adresowe pozostają w przeglądarce i trafiają do wiadomości dopiero przy otwarciu programu pocztowego. Zaznaczenie opcji zapamiętania zapisuje adres lokalnie w przeglądarce.
+Zaznacz kilka spółek, dodaj je do partii i uzupełnij adres pocztowy. Pobierz plik JSON i otwórz go w dołączonym importerze na Macu. Importer tworzy osobny szkic w Apple Mail dla każdej spółki. Pojedynczą wiadomość możesz nadal otworzyć z przeglądarki bez importera.
 
-Kod wcześniejszej aplikacji macOS korzysta z tego samego katalogu i można go zbudować poleceniem `./build.sh`.
+Aby zbudować stronę ze źródeł, uruchom `python3 web/build.py index.html`. Importer wymaga macOS i można go zbudować poleceniem `./web/package-macos.sh "$PWD/Investor-Mail-Importer-macOS.zip"`.
 
 ## Katalog
 
