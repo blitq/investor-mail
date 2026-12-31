@@ -6,22 +6,19 @@
 | --- | --- |
 | [data/companies.tsv](../data/companies.tsv) | Wspólny katalog spółek i źródeł kontaktów. |
 | [web/index.template.html](../web/index.template.html) | Interfejs, wybór spółek, treść wiadomości i eksport partii. |
-| [web/gmail.js](../web/gmail.js) | OAuth Google w przeglądarce, kodowanie MIME i zapis partii do Gmail API. |
-| [web/build.py](../web/build.py) | Wstawia katalog i kod Gmail do samodzielnego pliku HTML. |
+| [web/build.py](../web/build.py) | Wstawia katalog do samodzielnego pliku HTML. Opcja `--headers` oblicza skróty CSP i zapisuje nagłówki Cloudflare Pages. |
 | [web/MailImporter.applescript](../web/MailImporter.applescript) | Odczytuje partię JSON i tworzy szkice w Apple Mail po potwierdzeniu. |
 | [web/package-macos.sh](../web/package-macos.sh) | Kompiluje importer i pakuje go do ZIP-a na macOS. |
 | [InvestorMail.applescript](../InvestorMail.applescript) | Oryginalna aplikacja macOS z własnym wyborem spółek. |
 
 ## Budowanie
 
-Wymagany jest Python 3. Do tworzenia importera potrzebny jest macOS z `osacompile`. Testy Gmaila wymagają Node.js 20 lub nowszego.
+Wymagany jest Python 3. Do tworzenia importera potrzebny jest macOS z `osacompile`.
 
 ```bash
 mkdir -p dist
-python3 web/build.py dist/index.html
-cp web/_headers dist/_headers
+python3 web/build.py dist/index.html --headers
 ./web/package-macos.sh "$PWD/dist/Investor-Mail-Importer-macOS.zip"
-node --test tests/gmail.test.cjs
 ```
 
 Przy ponownym pakowaniu importera podaj nową ścieżkę ZIP lub użyj osobnego katalogu kompilacji. Skrypt zachowuje istniejące archiwa.
@@ -44,4 +41,4 @@ Przy aktualizacji użyj oficjalnej strony IR, opublikowanego raportu lub komunik
 
 Katalog `dist` zawiera gotowe pliki statyczne. W Cloudflare Pages utwórz wdrożenie produkcyjne projektu `autoinvestormail` za pomocą **Direct Upload**. Prześlij zawartość katalogu `dist` z plikiem `index.html` w katalogu głównym. Zwykły push do GitHuba nie aktualizuje projektu Pages.
 
-Po publikacji sprawdź przez HTTPS stronę główną i plik importera. Sprawdź, czy wyszukiwanie zachowuje poprzednio wybrane spółki i czy eksport JSON zawiera osobny wpis dla każdego emitenta. Wersja z Gmail API powinna zwracać nagłówek COOP i używać klienta dopuszczającego jej origin. Testy automatyczne zastępują odpowiedzi Gmaila atrapami. Test na rzeczywistym koncie należy uruchamiać świadomie, ponieważ zapisuje szkice na tym koncie.
+Po publikacji sprawdź przez HTTPS stronę główną i plik importera. Sprawdź, czy wyszukiwanie zachowuje poprzednio wybrane spółki i czy eksport JSON zawiera osobny wpis dla każdego emitenta. Sprawdź nagłówki bezpieczeństwa na produkcji. Po każdej zmianie HTML generuj od nowa plik `_headers`, ponieważ skróty CSP odpowiadają konkretnemu kodowi i stylom w pliku.

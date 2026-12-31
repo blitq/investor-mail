@@ -11,14 +11,13 @@ Wyszukaj spółki po nazwie lub tickerze, dodaj je do partii i wpisz adres poczt
 | Program | Co zrobić |
 | --- | --- |
 | Apple Mail | Pobierz partię JSON i wskaż plik w importerze na Macu. Importer tworzy po jednym szkicu na spółkę. |
-| Gmail | Otwórz pojedynczą wiadomość w Gmailu lub połącz konto przez OAuth i zapisz całą partię w Szkicach. |
+| Gmail | Otwórz pojedynczą wiadomość w Gmailu. Strona przekazuje odbiorcę, temat i treść do okna tworzenia wiadomości. |
 | Domyślna poczta | Otwórz bieżącą wiadomość i zapisz ją lub wyślij w swoim programie pocztowym. |
 
-Wysyłkę zatwierdzasz w swoim programie pocztowym. Przeglądarka przetwarza adres lokalnie. Wiadomości trafiają do wybranej poczty podczas otwarcia, importu lub zapisu szkiców.
+Wysyłkę zatwierdzasz w swoim programie pocztowym. Strona nie wymaga logowania ani kluczy API. Przeglądarka przetwarza adres lokalnie. Szczegóły o danych adresowych i źródłach katalogu znajdziesz na dole strony.
 
 ## Dokumentacja
 
-- [Gmail, konfiguracja OAuth i rozwiązywanie problemów](docs/gmail.md)
 - [Własny hosting oraz import do Apple Mail](web/hosting.md)
 - [Budowa, testy, pliki i aktualizowanie katalogu](docs/architecture.md)
 - [Wydania z paczką dla hostingu statycznego](https://github.com/blitq/investor-mail/releases)
