@@ -70,11 +70,11 @@ jobs:
             --project-name=autoinvestormail --branch=main \
             --commit-hash="$GITHUB_SHA" --commit-message="Deploy $GITHUB_SHA" --commit-dirty=false
 
-      - name: Verify the revision and importer on the public domain
+      - name: Verify the revision and importer on the Pages hostname
         shell: bash
         run: |
           set -euo pipefail
-          base_url=https://autoinvestormail.dawidblitek.pl
+          base_url=https://autoinvestormail.pages.dev
           check_dir="$(mktemp -d)"
           for attempt in {1..12}; do
             query="rev=$GITHUB_SHA&attempt=$attempt"
@@ -85,10 +85,10 @@ jobs:
                curl --fail --silent --show-error --max-time 10 "$base_url/?$query" -D "$check_dir/headers.txt" -o "$check_dir/index.html" &&
                grep -qi '^content-security-policy:' "$check_dir/headers.txt" &&
                python3 -c 'from pathlib import Path; import sys; expected = Path("dist/index.html").read_bytes().partition(b"</body>")[0]; assert Path(sys.argv[1]).read_bytes().startswith(expected)' "$check_dir/index.html"; then
-              echo "Production serves commit $GITHUB_SHA and the expected Apple Mail importer."
+              echo "Cloudflare Pages serves commit $GITHUB_SHA and the expected Apple Mail importer."
               exit 0
             fi
             sleep 5
           done
-          echo "::error::The public domain did not serve the expected revision and assets."
+          echo "::error::The Pages hostname did not serve the expected revision and assets."
           exit 1
