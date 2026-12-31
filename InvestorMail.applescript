@@ -13,7 +13,7 @@ on contactsList()
 	set fileText to read catalogFile as «class utf8»
 	set companyRows to {}
 	repeat with rowText in paragraphs of fileText
-		if rowText is not "" then
+		if (contents of rowText) is not "" then
 			set fieldsList to my splitText(contents of rowText, tab)
 			set {tickers, firm, emailAddr, irURL, sourceURL} to fieldsList
 			if emailAddr is "-" then
@@ -30,28 +30,41 @@ end contactsList
 on matchingRows(companyRows, queryText)
 	if queryText is "" then return companyRows
 	set matches to {}
-	set queryItems to my splitText(queryText, ",")
-	repeat with r in companyRows
-		set {rowLabel, firm, emailAddr, irURL, sourceURL, tickers} to contents of r
-		repeat with searchTerm in queryItems
-			set criterion to contents of searchTerm
-			repeat while criterion starts with " "
-				if criterion is " " then
-					set criterion to ""
-				else
-					set criterion to text 2 thru -1 of criterion
-				end if
-			end repeat
-			repeat while criterion ends with " "
-				set criterion to text 1 thru -2 of criterion
-			end repeat
-			ignoring case
-				if criterion is not "" and (tickers contains criterion or firm contains criterion) then
-					set end of matches to contents of r
-					exit repeat
-				end if
-			end ignoring
+	set matchedLabels to {}
+	repeat with searchTerm in my splitText(queryText, ",")
+		set criterion to contents of searchTerm
+		repeat while criterion starts with " "
+			if criterion is " " then
+				set criterion to ""
+			else
+				set criterion to text 2 thru -1 of criterion
+			end if
 		end repeat
+		repeat while criterion ends with " "
+			set criterion to text 1 thru -2 of criterion
+		end repeat
+		if criterion is not "" then
+			set exactMatches to {}
+			set nameMatches to {}
+			repeat with r in companyRows
+				set {rowLabel, firm, emailAddr, irURL, sourceURL, tickers} to contents of r
+				ignoring case
+					if tickers contains criterion then
+						set end of exactMatches to contents of r
+					else if firm contains criterion then
+						set end of nameMatches to contents of r
+					end if
+				end ignoring
+			end repeat
+			if exactMatches is {} then set exactMatches to nameMatches
+			repeat with r in exactMatches
+				set rowLabel to item 1 of r
+				if matchedLabels does not contain rowLabel then
+					set end of matchedLabels to rowLabel
+					set end of matches to contents of r
+				end if
+			end repeat
+		end if
 	end repeat
 	return matches
 end matchingRows
@@ -151,7 +164,7 @@ on run
 	end repeat
 	repeat with t in webTargets
 		set {firm, irURL} to contents of t
-		set r to button returned of (display dialog firm & return & return & "Brak potwierdzonego adresu e-mail IR. Skopiuj treść prośby i otwórz stronę kontaktową, aby wkleić ją do formularza lub wiadomości." buttons {"Pomiń", "Skopiuj i otwórz"} default button 2 with title "Investor Mail")
+		set r to button returned of (display dialog firm & return & return & "Brak potwierdzonego adresu e-mail IR. Skopiuj treść prośby i otwórz stronę spółki, aby wkleić ją do formularza lub wiadomości." buttons {"Pomiń", "Skopiuj i otwórz"} default button 2 with title "Investor Mail")
 		if r is "Skopiuj i otwórz" then
 			set the clipboard to my mailText(firm, item 1 of profileData, item 2 of profileData, recurring)
 			open location irURL
