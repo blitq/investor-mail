@@ -7,41 +7,163 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Investor Mail · S&P 500</title>
 <style>
-:root{color-scheme:light;--ink:#172a27;--muted:#52645e;--accent:#116148;--line:#d6e0d9;--paper:#fff;--bg:#f4f6ef;font:16px/1.5 system-ui,sans-serif}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}main{max-width:1160px;margin:auto;padding:clamp(22px,5vw,68px) clamp(18px,4vw,48px)}
-header{margin-bottom:28px}h1{font-size:clamp(38px,6vw,68px);line-height:1;margin:0 0 12px;letter-spacing:-.06em}h2{font-size:1.13rem;margin:0 0 12px}p{margin:0 0 12px}header p,.hint{color:var(--muted)}
-.layout{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:20px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px}
-label:not(.check){display:block;font-weight:650;margin:0 0 6px}input:not([type=checkbox]),select,textarea{width:100%;font:inherit;color:inherit;background:#fcfdf9;border:1px solid #aebfb4;border-radius:8px;padding:10px 12px}select{margin-top:8px}option{padding:5px 2px}.hint{font-size:.875rem;margin:8px 0 0}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.check{display:flex;align-items:baseline;gap:8px;font-size:.93rem;margin:8px 0}.check input{accent-color:var(--accent)}
-.details{margin:14px 0;color:var(--muted);overflow-wrap:anywhere}.details a{color:var(--accent);text-underline-offset:3px}.notice{font-size:.9rem;background:#fff2d6;color:#604723;padding:10px 12px;border-radius:8px;margin:12px 0}.preview{border-top:1px solid var(--line);margin-top:18px;padding-top:16px}footer{margin-top:24px;color:var(--muted);font-size:.875rem}footer summary{cursor:pointer}footer p{margin:8px 0}textarea{resize:vertical;min-height:220px;font-size:.93rem}
-.queue{margin:0;padding:0;list-style:none}.queue li{display:flex;align-items:center;gap:8px;justify-content:space-between;margin:6px 0}.queue button{padding:5px 9px}.queue button[aria-pressed=true]{background:var(--accent);color:white}.batch{border-top:1px solid var(--line);margin-top:16px;padding-top:16px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}button,.button{display:inline-block;font:inherit;font-weight:650;color:var(--accent);background:white;border:1px solid var(--accent);text-decoration:none;border-radius:8px;padding:9px 14px;cursor:pointer}.primary{color:white;background:var(--accent)}button:disabled,.button[aria-disabled=true]{opacity:.5;cursor:default}:focus-visible{outline:3px solid #d88a21;outline-offset:3px}[hidden]{display:none!important}
-@media(max-width:720px){.layout{grid-template-columns:1fr}.panel{padding:16px}select{max-height:166px}.fields{gap:9px}}@media(max-width:375px){.fields{grid-template-columns:1fr}}
+:root {
+  color-scheme: light;
+  --ink: #172343;
+  --muted: #526179;
+  --accent: #2449bf;
+  --accent-hover: #1b3899;
+  --line: #dbe2ef;
+  --paper: #fff;
+  --page: #f3f5fa;
+  --soft: #edf2ff;
+  --radius: 18px;
+  font: 16px/1.5 system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--page); }
+.wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+.site-nav { background: var(--paper); border-bottom: 1px solid var(--line); }
+.nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 780; letter-spacing: -.025em; }
+.brand-mark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; color: white; background: var(--accent); font-size: .73rem; font-weight: 800; letter-spacing: .01em; }
+a { color: var(--accent); text-underline-offset: .19em; }
+.source { font-size: .875rem; font-weight: 680; }
+.hero { display: flex; align-items: end; justify-content: space-between; gap: 24px; padding-block: 35px 28px; }
+.hero h1 { font-size: clamp(2.15rem, 5vw, 3.9rem); line-height: 1.04; letter-spacing: -.055em; margin: 0 0 10px; }
+.hero p { max-width: 580px; color: var(--muted); margin: 0; }
+.forms { display: flex; flex-wrap: wrap; gap: 7px; padding: 0; margin: 0 0 3px; list-style: none; }
+.forms li, .ticker {
+  font: 700 .795rem/1.25 ui-monospace, SFMono-Regular, Consolas, monospace;
+  color: #25459a; background: var(--soft); border-radius: 7px; padding: 6px 8px; white-space: nowrap;
+}
+.layout { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); gap: 18px; align-items: start; }
+.panel { min-width: 0; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 4px 14px #23366c08; padding: 22px; }
+.section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 12px; }
+h2 { font-size: 1.23rem; margin: 0; line-height: 1.3; letter-spacing: -.02em; }
+h3 { font-size: .96rem; margin: 0 0 10px; }
+p { margin: 0 0 10px; }
+.meta, .hint { color: var(--muted); font-size: .875rem; }
+.meta { margin: 0; }
+.hint { margin: 8px 0 0; }
+.jump { font-size: .875rem; font-weight: 700; white-space: nowrap; padding-block: 5px; }
+label:not(.check) { display: block; font-size: .875rem; font-weight: 700; margin-bottom: 5px; }
+input:not([type=checkbox]), textarea {
+  display: block; width: 100%; min-width: 0; padding: 10px 12px; color: var(--ink); background: #fcfdff;
+  font: inherit; border: 1px solid #aebbd2; border-radius: 9px;
+}
+input[type=search] { min-height: 48px; }
+textarea { min-height: 210px; resize: vertical; font-size: .875rem; line-height: 1.55; }
+button, .button {
+  display: inline-flex; min-height: 42px; align-items: center; justify-content: center; text-align: center;
+  font: 680 .875rem/1.3 system-ui, sans-serif; color: var(--accent); background: white;
+  border: 1px solid #aebddc; border-radius: 9px; text-decoration: none; cursor: pointer; padding: 8px 12px;
+}
+button:hover:not(:disabled), .button:hover { background: var(--soft); }
+button:disabled { opacity: .48; cursor: default; }
+button.primary { color: white; background: var(--accent); border-color: var(--accent); }
+button.primary:hover:not(:disabled) { background: var(--accent-hover); }
+:focus-visible { outline: 3px solid #526df0; outline-offset: 3px; }
+[hidden] { display: none !important; }
+.catalog-list, .queue { list-style: none; padding: 0; margin: 0; }
+.catalog-list { margin-top: 12px; border-top: 1px solid var(--line); }
+.catalog-list li { border-bottom: 1px solid var(--line); }
+.result {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center;
+  width: 100%; min-height: 48px; padding: 7px 6px; background: transparent; border: 0;
+  color: var(--ink); text-align: left; justify-content: stretch;
+}
+.result[aria-pressed=true] { background: #f2f5ff; }
+.result-name { overflow-wrap: anywhere; }
+.result-state { color: var(--accent); font-size: .785rem; font-weight: 750; white-space: nowrap; }
+.result[aria-pressed=true] .result-state { color: #285d48; }
+.pager { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 12px; }
+.pager button { padding-inline: 9px; }
+.pager p { font-size: .79rem; text-align: center; }
+.catalog-empty { margin: 12px 0; }
+.count { font: 700 .88rem/1.15 ui-monospace, monospace; color: #25459a; background: var(--soft); padding: 4px 8px; border-radius: 7px; }
+#empty { padding: 11px 12px; background: #f5f7fc; border-radius: 9px; margin-bottom: 14px; }
+.queue { display: grid; gap: 6px; max-height: 180px; overflow-y: auto; margin: 0 0 14px; padding-right: 4px; }
+.queue li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; }
+.queue .company-preview { min-width: 0; text-align: left; justify-content: flex-start; overflow-wrap: anywhere; }
+.company-preview[aria-pressed=true] { color: #162f84; background: var(--soft); border-color: #9babda; }
+.queue .remove { min-width: 44px; padding-inline: 8px; }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 11px 13px; margin-bottom: 11px; }
+.check { display: flex; align-items: baseline; gap: 8px; line-height: 1.35; font-size: .875rem; padding: 5px 0; }
+.check input { margin-inline: 0; accent-color: var(--accent); }
+.batch { margin-top: 14px; background: #f2f5ff; border: 1px solid #d6def5; border-radius: 12px; padding: 12px; }
+.batch-actions, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 13px; }
+.batch-actions a { font-size: .87rem; font-weight: 700; }
+.preview { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 11px; }
+summary { cursor: pointer; font-weight: 700; }
+.preview[open] summary { margin-bottom: 9px; }
+.preview .actions { margin-top: 9px; }
+.details { margin: 8px 0; color: var(--muted); overflow-wrap: anywhere; font-size: .875rem; }
+.notice { color: #5e4115; background: #fff2d6; border-radius: 8px; font-size: .875rem; padding: 8px 10px; }
+footer { margin-block: 19px 28px; color: var(--muted); font-size: .875rem; }
+footer p { max-width: 720px; margin: 8px 0 0; }
+@media (min-width: 801px) { .catalog-panel { position: sticky; top: 16px; } }
+@media (max-width: 800px) {
+  .wrap { width: calc(100% - 32px); }
+  .layout { grid-template-columns: 1fr; gap: 14px; }
+  .hero { display: block; padding-block: 24px 18px; }
+  .forms { margin-top: 13px; }
+  .panel { padding: 16px; }
+}
+@media (max-width: 420px) {
+  .nav-inner { min-height: 55px; }
+  .hero h1 { font-size: 2.15rem; }
+  .result { min-height: 44px; gap: 7px; }
+  .result-state { font-size: .75rem; }
+  .fields { grid-template-columns: 1fr; }
+  .batch-actions .primary { width: 100%; }
+}
 </style>
 </head>
 <body>
-<main>
-<header>
-<h1>Investor Mail</h1>
-<p>Prośby o papierowe 10-K, 10-Q i proxy statements od spółek z S&amp;P 500.</p>
-<a class="button" href="https://github.com/blitq/investor-mail" target="_blank" rel="noopener noreferrer">Kod na GitHubie</a>
+<div class="site-nav">
+<div class="wrap nav-inner">
+<div class="brand"><span class="brand-mark" aria-hidden="true">IM</span><span>Investor Mail</span></div>
+<a class="source" href="https://github.com/blitq/investor-mail" target="_blank" rel="noopener noreferrer">Kod na GitHubie</a>
+</div>
+</div>
+<main class="wrap">
+<header class="hero">
+<div>
+<h1>Papierowe raporty spółek</h1>
+<p>Wybierz spółki z S&amp;P 500 i przygotuj osobną prośbę do każdej.</p>
+</div>
+<ul class="forms" aria-label="Dokumenty objęte prośbą">
+<li>10-K</li><li>10-Q</li><li>DEF 14A</li>
+</ul>
 </header>
 <div class="layout">
-<section class="panel" aria-labelledby="catalog-heading">
-<h2 id="catalog-heading">Katalog spółek</h2>
+<section class="panel catalog-panel" aria-labelledby="catalog-heading">
+<div class="section-head">
+<h2 id="catalog-heading">Wybierz spółki</h2>
+<a id="queue-jump" class="jump" href="#request-heading" hidden></a>
+</div>
 <label for="query">Nazwa lub ticker</label>
-<input id="query" type="search" placeholder="np. GOOG lub Berkshire" autocomplete="off">
-<label for="companies" class="hint">Wybierz spółki</label>
-<select id="companies" size="10" multiple aria-describedby="select-help"></select>
-<p class="hint" id="select-help">Użyj ⌘ lub Ctrl + klik, aby zaznaczyć kilka wyników.</p>
-<div class="actions"><button id="add" type="button" disabled>Dodaj do partii</button></div>
-<p class="hint" id="count" aria-live="polite"></p>
+<input id="query" type="search" placeholder="np. Apple, MSFT lub BRK.B" autocomplete="off">
+<p class="hint">Kliknij spółkę, aby dodać ją do partii. Ponowne kliknięcie ją usuwa.</p>
+<ul id="companies" class="catalog-list" aria-label="Wyniki wyszukiwania"></ul>
+<p id="no-results" class="hint catalog-empty" hidden>Brak wyników. Spróbuj podać krótszą nazwę lub ticker.</p>
+<div class="pager">
+<button id="prev" type="button" aria-label="Poprzednia strona wyników">Poprzednia</button>
+<p class="meta" id="count" aria-live="polite"></p>
+<button id="next" type="button" aria-label="Następna strona wyników">Następna</button>
+</div>
 </section>
 <section class="panel" aria-labelledby="request-heading">
-<h2 id="request-heading">Wiadomości do przygotowania <span id="queue-count" aria-live="polite"></span></h2>
-<p id="empty">Dodaj spółki z katalogu. Po zmianie wyszukiwania wybrane spółki zostają na liście.</p>
+<div class="section-head">
+<h2 id="request-heading" tabindex="-1">Partia wiadomości</h2>
+<span class="count" id="queue-count" aria-live="polite">0</span>
+</div>
+<p class="hint" id="empty">Nie wybrano spółek.</p>
 <ul id="queue" class="queue" aria-label="Wybrane spółki"></ul>
-<div id="details" class="details" hidden></div>
-<p id="notice" class="notice" hidden></p>
+<p id="queue-notice" class="notice" hidden>E-mail Berkshire Hathaway jest niepotwierdzony. Instrukcja zamówienia jest w podglądzie tej wiadomości.</p>
 <form id="request">
+<h3>Adres do wysyłki raportów</h3>
 <div class="fields">
 <div><label for="name">Imię i nazwisko</label><input id="name" autocomplete="name" maxlength="160" required></div>
 <div><label for="street">Ulica i numer</label><input id="street" autocomplete="address-line1" maxlength="220" required></div>
@@ -50,23 +172,27 @@ label:not(.check){display:block;font-weight:650;margin:0 0 6px}input:not([type=c
 </div>
 <label class="check"><input id="recurring" type="checkbox"> Poproś o przyszłe wydania</label>
 <label class="check"><input id="remember" type="checkbox"> Zapamiętaj adres w tej przeglądarce</label>
-<div class="preview">
-<label for="message">Wiadomość po angielsku</label>
+<div class="batch">
+<div class="batch-actions">
+<button class="primary" id="export" type="submit" disabled>Pobierz partię do Apple Mail</button>
+<a href="./Investor-Mail-Importer-macOS.zip" download>Importer na Maca (ZIP)</a>
+</div>
+<p class="hint">Otwórz pobrany plik partii w importerze. Każda spółka trafi do Szkiców jako osobna wiadomość.</p>
+<p class="hint" id="status" role="status" hidden></p>
+</div>
+<details id="preview" class="preview" hidden>
+<summary id="preview-title">Podgląd wiadomości</summary>
+<div id="details" class="details" hidden></div>
+<p id="notice" class="notice" hidden></p>
+<label for="message">Treść po angielsku</label>
 <textarea id="message" readonly spellcheck="false"></textarea>
 <div class="actions">
-<button id="open" type="button">Otwórz tę wiadomość w poczcie</button>
+<button id="open" type="button">Otwórz w poczcie</button>
 <button id="gmail-compose" type="button">Otwórz w Gmailu</button>
 <button id="copy" type="button">Kopiuj treść</button>
 </div>
-</div>
-<div class="batch">
-<h2>Partia szkiców w Apple Mail</h2>
-<p class="hint">Pobierz plik partii. Otwórz <a href="./Investor-Mail-Importer-macOS.zip" download>importer na Maca (ZIP)</a> i wskaż pobrany plik. Każda spółka trafi do Szkiców jako osobna wiadomość.</p>
-<div class="actions"><button class="primary" id="export" type="submit">Pobierz partię do Apple Mail</button></div>
-<p class="hint">Importer jest podpisany lokalnie. Przy pierwszym użyciu macOS może poprosić o dostęp do sterowania Apple Mail.</p>
-<p class="hint" id="status" role="status"></p>
-</div>
-
+<p class="hint" id="preview-status" role="status" hidden></p>
+</details>
 </form>
 </section>
 </div>
@@ -75,7 +201,8 @@ label:not(.check){display:block;font-weight:650;margin:0 0 6px}input:not([type=c
 <summary>Prywatność i dane katalogu</summary>
 <p>Strona przygotowuje treść wiadomości w przeglądarce. Dane adresowe trafiają do pliku partii albo do poczty, którą otworzysz. Pobrany plik partii zawiera adres pocztowy. Jeśli zaznaczysz opcję zapamiętania, adres zostanie w tej przeglądarce. Odznacz ją, aby go usunąć.</p>
 <p>Przycisk „Otwórz w Gmailu” przekazuje odbiorcę, temat i treść do okna tworzenia wiadomości Google. Hosting Cloudflare obsługuje połączenia ze stroną. Wysyłkę potwierdzasz samodzielnie w swojej poczcie.</p>
-<p>Katalog obejmuje skład S&amp;P 500 z 30 grudnia 2026 r. Link „Źródło adresu” znajduje się przy każdej wybranej spółce. Dostępność papierowych raportów zależy od spółki.</p>
+<p>Katalog obejmuje skład S&amp;P 500 z 30 grudnia 2026 r. Link „Źródło adresu” znajduje się w podglądzie wiadomości. Dostępność papierowych raportów zależy od spółki.</p>
+<p>Importer jest podpisany lokalnie. Przy pierwszym użyciu macOS może poprosić o dostęp do sterowania Apple Mail.</p>
 </details>
 </footer>
 </main>
@@ -97,28 +224,108 @@ const contactNotes = {
   "BRK.B": "E-mail opublikowano w 2020 r. Jego aktualność jest niepotwierdzona. Proxy z 2026 r. kieruje akcjonariuszy po 10-K pocztą do Corporate Secretary, Berkshire Hathaway Inc., 3555 Farnam Street, Omaha, NE 68131.",
   "T": "AT&T publikuje ten adres na stronie kontaktowej IR dla inwestorów instytucjonalnych."
 };
-const byTicker = new Map(catalog.map((row) => [row[0], row]));
 const queue = new Map();
+const pageSize = 6;
 let active = null;
-const normalize = (value) => value.trim().toLowerCase();
+let matches = [];
+let pageIndex = 0;
+
+const normalize = (value) => value.trim().toLowerCase().normalize("NFD")
+  .replace(/\p{M}/gu, "").replaceAll("ł", "l");
+const tickerKey = (value) => normalize(value).replace(/[. -]/g, "");
+
+function rankedMatches(value) {
+  const key = normalize(value);
+  if (!key) return catalog;
+  return catalog.map((row) => {
+    const symbols = row[0].split("/").map(tickerKey);
+    const name = normalize(row[1]);
+    const symbol = tickerKey(key);
+    if (symbol && symbols.includes(symbol)) return {row, rank: 0};
+    if (name === key) return {row, rank: 1};
+    if ((symbol && symbols.some((ticker) => ticker.startsWith(symbol))) || name.startsWith(key)) {
+      return {row, rank: 2};
+    }
+    if (name.includes(key) || normalize(row[0]).includes(key)) return {row, rank: 3};
+    return null;
+  }).filter(Boolean).sort((a, b) => a.rank - b.rank).map(({row}) => row);
+}
+
 function search() {
-  const key = normalize(query.value);
-  const hits = catalog.filter((row) => row[0].toLowerCase().includes(key) || row[1].toLowerCase().includes(key));
-  const options = hits.map((row) => {
-    const option = new Option(row[0] + " · " + row[1] + (row[2] === "-" ? " · Brak e-maila" : ""), row[0]);
-    option.disabled = queue.has(row[0]) || row[2] === "-";
-    return option;
+  matches = rankedMatches(query.value);
+  pageIndex = 0;
+  renderResults();
+}
+
+function renderResults(focusTicker) {
+  const start = pageIndex * pageSize;
+  const found = matches.slice(start, start + pageSize);
+  let focusButton;
+  const items = found.map((row) => {
+    const [ticker, name, email] = row;
+    const item = document.createElement("li");
+    const button = document.createElement("button");
+    const selected = queue.has(ticker);
+    button.type = "button";
+    button.className = "result";
+    button.setAttribute("aria-label", ticker + " · " + name);
+    button.setAttribute("aria-pressed", String(selected));
+    button.disabled = email === "-";
+    const tickerLabel = document.createElement("span");
+    tickerLabel.className = "ticker";
+    tickerLabel.textContent = ticker;
+    const nameLabel = document.createElement("span");
+    nameLabel.className = "result-name";
+    nameLabel.textContent = name;
+    const indicator = document.createElement("span");
+    indicator.className = "result-state";
+    indicator.setAttribute("aria-hidden", "true");
+    indicator.textContent = button.disabled ? "Brak e-maila" : selected ? "✓ Dodano" : "+ Dodaj";
+    button.append(tickerLabel, nameLabel, indicator);
+    button.addEventListener("click", () => toggleCompany(row));
+    if (ticker === focusTicker) focusButton = button;
+    item.append(button);
+    return item;
   });
-  companies.replaceChildren(...options);
-  if (options.length === 1 && !options[0].disabled) options[0].selected = true;
-  byId("count").textContent = hits.length + " / " + catalog.length + " spółek";
-  updateAddButton();
+  companies.replaceChildren(...items);
+  byId("no-results").hidden = !!matches.length;
+  byId("prev").disabled = pageIndex === 0;
+  byId("next").disabled = start + pageSize >= matches.length;
+  byId("count").textContent = matches.length
+    ? (start + 1) + "–" + (start + found.length) + " z " + matches.length
+    : "0 wyników";
+  focusButton?.focus({preventScroll: true});
 }
-function updateAddButton() {
-  byId("add").disabled = !Array.from(companies.selectedOptions).some((option) => !option.disabled);
+
+function setStatus(text, target = status) {
+  target.hidden = !text;
+  target.textContent = text;
 }
+
+function removeCompany(row) {
+  queue.delete(row[0]);
+  if (active === row) active = queue.values().next().value || null;
+}
+
+function toggleCompany(row) {
+  if (row[2] === "-") return;
+  if (queue.has(row[0])) {
+    removeCompany(row);
+  } else {
+    queue.set(row[0], row);
+    active = row;
+  }
+  setStatus("");
+  renderResults(row[0]);
+  renderQueue();
+}
+
 function renderQueue(focusTicker) {
-  byId("queue-count").textContent = "(" + queue.size + ")";
+  byId("queue-count").textContent = String(queue.size);
+  const jump = byId("queue-jump");
+  jump.hidden = !queue.size;
+  jump.textContent = "Do partii (" + queue.size + ")";
+  byId("queue-notice").hidden = !queue.has("BRK.B");
   byId("export").disabled = !queue.size;
   byId("empty").hidden = !!queue.size;
   let focusButton;
@@ -126,21 +333,24 @@ function renderQueue(focusTicker) {
     const item = document.createElement("li");
     const show = document.createElement("button");
     show.type = "button";
+    show.className = "company-preview";
     show.textContent = row[0] + " · " + row[1];
     show.setAttribute("aria-pressed", String(row === active));
     if (row[0] === focusTicker) focusButton = show;
     show.addEventListener("click", () => {
       active = row;
+      byId("preview").open = true;
       renderQueue(row[0]);
     });
     const remove = document.createElement("button");
     remove.type = "button";
+    remove.className = "remove";
     remove.textContent = "Usuń";
     remove.setAttribute("aria-label", "Usuń " + row[1]);
     remove.addEventListener("click", () => {
-      queue.delete(row[0]);
-      if (active === row) active = queue.values().next().value || null;
-      search();
+      removeCompany(row);
+      setStatus("");
+      renderResults();
       renderQueue(active?.[0]);
       if (!active) query.focus();
     });
@@ -152,6 +362,9 @@ function renderQueue(focusTicker) {
   renderPreview();
 }
 function renderPreview() {
+  byId("preview").hidden = !active;
+  byId("preview-title").textContent = active ? "Podgląd wiadomości · " + active[0] : "Podgląd wiadomości";
+  setStatus("", byId("preview-status"));
   details.hidden = !active;
   notice.hidden = !active || !contactNotes[active[0]];
   notice.textContent = notice.hidden ? "" : contactNotes[active[0]];
@@ -204,7 +417,7 @@ function saveAddress() {
   } catch {
     if (byId("remember").checked) {
       byId("remember").checked = false;
-      status.textContent = "Ta przeglądarka nie pozwala zapisać adresu dla tej strony.";
+      setStatus("Ta przeglądarka nie pozwala zapisać adresu dla tej strony.");
     }
   }
 }
@@ -216,21 +429,33 @@ try {
   }
 } catch {}
 query.addEventListener("input", search);
-companies.addEventListener("change", updateAddButton);
-byId("add").addEventListener("click", () => {
-  for (const option of companies.selectedOptions) {
-    if (!option.disabled) queue.set(option.value, byTicker.get(option.value));
+query.addEventListener("keydown", (event) => {
+  if (event.key !== "Enter") return;
+  const row = matches[0];
+  const exact = row?.[0].split("/").map(tickerKey).includes(tickerKey(query.value));
+  if (row && (matches.length === 1 || exact)) {
+    event.preventDefault();
+    toggleCompany(row);
+    query.focus({preventScroll: true});
   }
-  active ||= queue.values().next().value || null;
-  search();
-  renderQueue();
-  query.focus();
+});
+byId("prev").addEventListener("click", () => {
+  if (pageIndex > 0) {
+    pageIndex--;
+    renderResults();
+  }
+});
+byId("next").addEventListener("click", () => {
+  if ((pageIndex + 1) * pageSize < matches.length) {
+    pageIndex++;
+    renderResults();
+  }
 });
 form.addEventListener("input", renderPreview);
 form.addEventListener("change", saveAddress);
 function addressReady() {
   if (form.reportValidity() && addressFields.every((field) => field.value.trim())) return true;
-  status.textContent = "Uzupełnij cały adres pocztowy.";
+  setStatus("Uzupełnij cały adres pocztowy.");
   return false;
 }
 byId("open").addEventListener("click", () => {
@@ -239,7 +464,7 @@ byId("open").addEventListener("click", () => {
   const recipient = encodeURIComponent(draft.to).replace("%40", "@");
   window.location.href = "mailto:" + recipient + "?subject=" + encodeURIComponent(draft.subject) +
     "&body=" + encodeURIComponent(draft.body.replace(/\n/g, "\r\n"));
-  status.textContent = "Jeśli poczta się nie otworzyła, możesz skopiować treść.";
+  setStatus("Jeśli poczta się nie otworzyła, możesz skopiować treść.", byId("preview-status"));
 });
 byId("gmail-compose").addEventListener("click", () => {
   if (!active || !addressReady()) return;
@@ -258,17 +483,17 @@ form.addEventListener("submit", (event) => {
   link.download = "Investor-Mail-szkice.json";
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-  status.textContent = "Pobrano partię (" + drafts.length + "). Wskaż ten plik w importerze Apple Mail.";
+  setStatus("Pobrano partię (" + drafts.length + "). Wskaż ten plik w importerze Apple Mail.");
 });
 byId("copy").addEventListener("click", async () => {
   if (!active) return;
   try {
     await navigator.clipboard.writeText(message.value);
-    status.textContent = "Skopiowano treść wiadomości.";
+    setStatus("Skopiowano treść wiadomości.", byId("preview-status"));
   } catch {
     message.focus();
     message.select();
-    status.textContent = "Treść jest zaznaczona. Skopiuj ją skrótem ⌘C lub Ctrl+C.";
+    setStatus("Treść jest zaznaczona. Skopiuj ją skrótem ⌘C lub Ctrl+C.", byId("preview-status"));
   }
 });
 search();
