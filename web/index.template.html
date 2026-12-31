@@ -58,11 +58,30 @@ label:not(.check){display:block;font-weight:650;margin:0 0 6px}input:not([type=c
 <div class="actions"><button class="primary" id="export" type="submit">Pobierz partię do Apple Mail</button></div>
 <p class="hint" id="status" role="status"></p>
 </div>
+<details class="batch" id="gmail-panel">
+<summary><strong>Gmail</strong></summary>
+<p class="hint">Otwórz bieżącą wiadomość w Gmailu albo zapisz całą partię w Szkicach przez Gmail API.</p>
+<div class="actions"><button id="gmail-compose" type="button" disabled>Otwórz tę wiadomość w Gmailu</button></div>
+<p class="hint">Partia wymaga połączenia konta Google z klientem OAuth. <a href="https://github.com/blitq/investor-mail/blob/main/docs/gmail.md" target="_blank" rel="noopener noreferrer">Instrukcja konfiguracji</a>.</p>
+<label for="gmail-client">Identyfikator klienta OAuth Google</label>
+<input id="gmail-client" placeholder="…apps.googleusercontent.com" autocomplete="off" spellcheck="false">
+<div class="actions">
+<button id="gmail-connect" type="button" disabled>Połącz Gmail</button>
+<button class="primary" id="gmail-save" type="button" disabled>Zapisz partię w Gmailu</button>
+<button id="gmail-reset" type="button" hidden>Nowa partia Gmail</button>
+<a class="button" href="https://mail.google.com/mail/#drafts" target="_blank" rel="noopener noreferrer">Gmail · Szkice</a>
+</div>
+<p class="hint" id="gmail-status" role="status"></p>
+</details>
 </form>
 </section>
 </div>
 </main>
 <script id="catalog" type="application/json">__CONTACTS_JSON__</script>
+<script id="gmail-configuration" type="application/json">__GMAIL_CLIENT_ID_JSON__</script>
+<script>
+__GMAIL_SCRIPT__
+</script>
 <script>
 "use strict";
 const byId = (id) => document.getElementById(id);
@@ -88,8 +107,8 @@ function search() {
   const key = normalize(query.value);
   const hits = catalog.filter((row) => row[0].toLowerCase().includes(key) || row[1].toLowerCase().includes(key));
   const options = hits.map((row) => {
-    const option = new Option(row[0] + " · " + row[1], row[0]);
-    option.disabled = queue.has(row[0]);
+    const option = new Option(row[0] + " · " + row[1] + (row[2] === "-" ? " · Brak e-maila" : ""), row[0]);
+    option.disabled = queue.has(row[0]) || row[2] === "-";
     return option;
   });
   companies.replaceChildren(...options);
@@ -133,6 +152,7 @@ function renderQueue(focusTicker) {
   byId("queue").replaceChildren(...items);
   focusButton?.focus();
   renderPreview();
+  updateGmail();
 }
 function renderPreview() {
   details.hidden = !active;
@@ -247,6 +267,7 @@ byId("copy").addEventListener("click", async () => {
     status.textContent = "Treść jest zaznaczona. Skopiuj ją skrótem ⌘C lub Ctrl+C.";
   }
 });
+const updateGmail = enableGmail({queue, getActive: () => active, makeDraft, addressReady, byId});
 search();
 renderQueue();
 </script>

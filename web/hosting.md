@@ -1,11 +1,16 @@
 # Investor Mail na własnym hostingu
 
-Rozpakuj paczkę i wgraj oba pliki do tego samego katalogu na hostingu statycznym.
+Rozpakuj paczkę i wgraj pliki strony do tego samego katalogu na hostingu statycznym.
 
 - `index.html` zawiera całą stronę, katalog 500 spółek i generator wiadomości.
 - `Investor-Mail-Importer-macOS.zip` zawiera lokalny importer szkiców dla Apple Mail.
+- `_headers` ustawia nagłówek wymagany przy autoryzacji OAuth na Cloudflare Pages.
 
 Otwórz adres katalogu lub pliku `index.html`. Hosting nie wymaga backendu, bazy danych, kluczy API ani konta ChatGPT. Stronę można też otworzyć bezpośrednio z dysku. Użyj HTTPS, jeśli chcesz udostępnić funkcję kopiowania bezpośrednio do schowka.
+
+## Gmail
+
+Pojedynczą wiadomość możesz otworzyć w Gmailu po zalogowaniu. Zapis partii wymaga osobnego klienta Google OAuth skonfigurowanego dla Twojej domeny. [Instrukcja Gmaila](https://github.com/blitq/investor-mail/blob/main/docs/gmail.md) zawiera dokładne kroki i wymagany nagłówek HTTP.
 
 ## Wiele szkiców w Apple Mail
 
