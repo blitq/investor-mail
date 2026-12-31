@@ -14,6 +14,6 @@ Podaj adres pocztowy. Opcja „Zapamiętaj” zapisuje go w lokalnych preferencj
 
 Katalog zawiera 500 spółek i 503 tickery. Skład pochodzi z [listy składników S&P 500](https://en.wikipedia.org/wiki/List_of_S%26P_500_companies) i został porównany z [publicznym wykazem portfela SPY](https://www.ssga.com/us/en/institutional/etfs/state-street-spdr-sp-500-etf-trust-spy) z 30 grudnia 2026 r.
 
-Adresy działów relacji inwestorskich lub obsługi akcjonariuszy znaleziono dla 492 spółek. Pozostałe wpisy otwierają stronę IR lub stronę firmową. Katalog nie sprawdza działania skrzynek przez wysyłkę testową. Dostępność raportów drukowanych i warunki wysyłki zależą od spółki.
+Każda z 500 spółek ma w katalogu adres działu IR lub kontaktu wskazanego dla inwestorów. Berkshire Hathaway i AT&T opublikowały swoje adresy w materiałach z lat 2020–2021. Katalog zawiera źródło każdego adresu. Dostępność raportów drukowanych i warunki wysyłki zależą od spółki. Dostarczalność adresów nie była testowana przez wysyłkę.
 
 Każdy wiersz w [katalogu TSV](data/companies.tsv) zawiera tickery oddzielone ukośnikiem, nazwę spółki, e-mail IR lub `-`, adres strony oraz źródło adresu e-mail lub kontaktu. Zmiany w katalogu wchodzą do aplikacji przy następnym uruchomieniu `./build.sh` z nową ścieżką wyjściową.
