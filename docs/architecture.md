@@ -39,6 +39,8 @@ Przy aktualizacji użyj oficjalnej strony IR, opublikowanego raportu lub komunik
 
 ## Wdrożenie
 
-Katalog `dist` zawiera gotowe pliki statyczne. W Cloudflare Pages utwórz wdrożenie produkcyjne projektu `autoinvestormail` za pomocą **Direct Upload**. Prześlij zawartość katalogu `dist` z plikiem `index.html` w katalogu głównym. Zwykły push do GitHuba nie aktualizuje projektu Pages.
+Push do `main` uruchamia [workflow GitHub Actions](../.github/workflows/deploy-pages.yml). Runner macOS buduje stronę i importer Apple Mail, po czym Wrangler wgrywa katalog `dist` do istniejącego projektu Cloudflare Pages `autoinvestormail` za pomocą Direct Upload. Domena pozostaje przypięta do tego projektu. Workflow można też uruchomić ręcznie z gałęzi `main`.
 
-Po publikacji sprawdź przez HTTPS stronę główną i plik importera. Sprawdź, czy wyszukiwanie zachowuje poprzednio wybrane spółki i czy eksport JSON zawiera osobny wpis dla każdego emitenta. Sprawdź nagłówki bezpieczeństwa na produkcji. Po każdej zmianie HTML generuj od nowa plik `_headers`, ponieważ skróty CSP odpowiadają konkretnemu kodowi i stylom w pliku.
+GitHub Actions używa środowiska `cloudflare-pages`, dostępnego wyłącznie z `main`. Środowisko wymaga sekretów `CLOUDFLARE_API_TOKEN` i `CLOUDFLARE_ACCOUNT_ID`. Token ma uprawnienie **Cloudflare Pages: Edit** ograniczone do konta projektu. Cloudflare przyznaje je na poziomie konta, a workflow kieruje wdrożenie do projektu `autoinvestormail`. Token używany obecnie do wdrożeń wygasa 31 grudnia 2027 r. Przed wygaśnięciem zapisz nowy token w tym samym sekrecie i sprawdź ręczne uruchomienie workflow.
+
+Po publikacji workflow porównuje `revision.txt`, stronę i plik importera z artefaktami kompilacji oraz sprawdza CSP na [domenie produkcyjnej](https://autoinvestormail.dawidblitek.pl/). Status kolejnych wdrożeń można sprawdzić w [GitHub Actions](https://github.com/blitq/investor-mail/actions/workflows/deploy-pages.yml).
