@@ -152,6 +152,10 @@ jobs:
                   exit 0
                 fi
                 echo "The homepage does not match the deployed build."
+              elif grep -Eiq '^cf-mitigated:[[:space:]]*challenge[[:space:]]*$' "$check_dir/headers"; then
+                echo "$base_url/revision.txt serves the expected commit $GITHUB_SHA."
+                echo "::warning::Cloudflare challenged the homepage request. The public revision matches, but the public HTML could not be compared. The deploy job verified the HTML on the Pages hostname."
+                exit 0
               fi
             fi
             if [[ "$attempt" != 6 ]]; then sleep 5; fi
