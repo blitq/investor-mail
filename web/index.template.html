@@ -215,8 +215,8 @@ footer p { max-width: 720px; margin: 8px 0 0; }
 <dialog id="contact" aria-labelledby="contact-title">
 <form id="contact-form">
 <h2 id="contact-title"></h2>
-<div>Brak potwierdzonego adresu. Sprawdź e-mail na oficjalnej stronie spółki.</div>
-<a id="lookup" target="_blank" rel="noopener noreferrer">Szukaj kontaktu IR w Google ↗</a>
+<div id="contact-help"></div>
+<a id="lookup" target="_blank" rel="noopener noreferrer"></a>
 <div><label for="recipient">E-mail działu relacji inwestorskich</label>
 <input id="recipient" type="email" required maxlength="254" autofocus autocomplete="off"></div>
 <div><button id="cancel" type="button">Anuluj</button> <button class="primary" type="submit">Dodaj do partii</button></div>
@@ -275,6 +275,10 @@ function search() {
   renderResults();
 }
 
+function hasContactForm(row) {
+  return row[2] === "-" && !row[3].startsWith("https://www.google.com/search?");
+}
+
 function renderResults(focusTicker) {
   const start = pageIndex * pageSize;
   const found = matches.slice(start, start + pageSize);
@@ -298,7 +302,9 @@ function renderResults(focusTicker) {
     const indicator = document.createElement("span");
     indicator.className = "result-state";
     indicator.setAttribute("aria-hidden", "true");
-    indicator.textContent = selected ? "✓ Dodano" : email === "-" ? "Wpisz e-mail" : "+ Dodaj";
+    let action = "+ Dodaj";
+    if (email === "-") action = hasContactForm(row) ? "Kontakt IR" : "Wpisz e-mail";
+    indicator.textContent = selected ? "✓ Dodano" : action;
     button.append(tickerLabel, nameLabel, indicator);
     button.addEventListener("click", () => toggleCompany(row));
     if (ticker === focusTicker) focusButton = button;
@@ -346,16 +352,22 @@ byId("contact-form").addEventListener("submit", event => {
 function toggleCompany(row) {
   if (queue.has(row[0])) {
     removeCompany(queue.get(row[0]));
-  } else if (queue.size >= 500) {
-    setStatus("Partia może zawierać do 500 wiadomości.");
-    return;
   } else if (row[2] === "-") {
     pending = row;
     byId("contact-title").textContent = row[1];
-    byId("lookup").href = row[3];
+    const formAvailable = hasContactForm(row);
+    byId("contact-help").textContent = formAvailable
+      ? "Brak potwierdzonego e-maila. Możesz skontaktować się ze spółką przez jej formularz."
+      : "Brak potwierdzonego adresu. Sprawdź e-mail na oficjalnej stronie spółki.";
+    const lookup = byId("lookup");
+    lookup.href = row[3];
+    lookup.textContent = formAvailable ? "Otwórz oficjalny formularz IR ↗" : "Szukaj kontaktu IR w Google ↗";
     recipient.value = "";
     recipient.setCustomValidity("");
     contact.showModal();
+    return;
+  } else if (queue.size >= 500) {
+    setStatus("Partia może zawierać do 500 wiadomości.");
     return;
   } else {
     queue.set(row[0], row);

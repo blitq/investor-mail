@@ -17,7 +17,11 @@ on contactsList()
 			set fieldsList to my splitText(contents of rowText, tab)
 			set {tickers, firm, emailAddr, irURL, sourceURL} to fieldsList
 			if emailAddr is "-" then
-				set statusText to "  •  wyszukaj kontakt IR"
+				if irURL starts with "https://www.google.com/search?" then
+					set statusText to "  •  wyszukaj kontakt IR"
+				else
+					set statusText to "  •  formularz IR"
+				end if
 			else
 				set statusText to "  •  " & emailAddr
 			end if
@@ -164,7 +168,12 @@ on run
 	end repeat
 	repeat with t in webTargets
 		set {firm, irURL} to contents of t
-		set r to button returned of (display dialog firm & return & return & "Brak potwierdzonego adresu e-mail IR. Skopiuj treść prośby i wyszukaj oficjalną stronę spółki. Sprawdź kontakt przed wysłaniem." buttons {"Pomiń", "Skopiuj i otwórz"} default button 2 with title "Investor Mail")
+		if irURL starts with "https://www.google.com/search?" then
+			set contactInstruction to "Skopiuj treść prośby i wyszukaj oficjalną stronę spółki. Sprawdź kontakt przed wysłaniem."
+		else
+			set contactInstruction to "Skopiuj treść prośby i otwórz oficjalny formularz IR spółki."
+		end if
+		set r to button returned of (display dialog firm & return & return & "Brak potwierdzonego adresu e-mail IR. " & contactInstruction buttons {"Pomiń", "Skopiuj i otwórz"} default button 2 with title "Investor Mail")
 		if r is "Skopiuj i otwórz" then
 			set the clipboard to my mailText(firm, item 1 of profileData, item 2 of profileData, recurring)
 			open location irURL
