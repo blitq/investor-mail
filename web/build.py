@@ -20,10 +20,20 @@ def main():
     args = parser.parse_args()
     web_dir = Path(__file__).resolve().parent
     template = (web_dir / "index.template.html").read_text(encoding="utf-8")
-    with (web_dir.parent / "data" / "companies.tsv").open(encoding="utf-8", newline="") as source:
-        companies = list(csv.reader(source, delimiter="\t"))
-    if not companies or any(len(company) != 5 for company in companies):
-        raise ValueError("Invalid issuer catalog")
+    companies = []
+    symbols = set()
+    for filename, index in [("companies.tsv", "S&P 500"), ("russell2000.tsv", "Russell 2000")]:
+        with (web_dir.parent / "data" / filename).open(encoding="utf-8", newline="") as source:
+            rows = list(csv.reader(source, delimiter="\t"))
+        if not rows or any(len(row) != 5 for row in rows):
+            raise ValueError(f"Invalid issuer catalog: {filename}")
+        for row in rows:
+            for ticker in row[0].split("/"):
+                if not ticker or ticker in symbols:
+                    raise ValueError(f"Missing or duplicate ticker: {ticker}")
+                symbols.add(ticker)
+            companies.append([*row, index])
+    companies.sort(key=lambda row: row[0])
     payload = json.dumps(companies, ensure_ascii=False).replace("<", "\\u003c")
     page = template.replace("__CONTACTS_JSON__", payload)
     if args.headers:

@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="Przygotuj prośby o papierowe raporty spółek z S&amp;P 500 i zapisz osobne szkice w Apple Mail.">
+<meta name="description" content="Przygotuj prośby o papierowe raporty spółek z S&amp;P 500 oraz Russell 2000 i zapisz osobne szkice w Apple Mail.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Investor Mail · S&P 500</title>
+<title>Investor Mail · S&P 500 i Russell 2000</title>
 <style>
 :root {
   color-scheme: light;
@@ -48,7 +48,11 @@ p { margin: 0 0 10px; }
 .hint { margin: 8px 0 0; }
 .jump { font-size: .875rem; font-weight: 700; white-space: nowrap; padding-block: 5px; }
 label:not(.check) { display: block; font-size: .875rem; font-weight: 700; margin-bottom: 5px; }
-input:not([type=checkbox]), textarea {
+dialog { width: min(94vw, 430px); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; color: var(--ink); }
+dialog::backdrop { background: #10193366; }
+dialog form { display: grid; gap: 14px; }
+#index { margin-bottom: 12px; }
+select, input:not([type=checkbox]), textarea {
   display: block; width: 100%; min-width: 0; padding: 10px 12px; color: var(--ink); background: #fcfdff;
   font: inherit; border: 1px solid #aebbd2; border-radius: 9px;
 }
@@ -131,7 +135,7 @@ footer p { max-width: 720px; margin: 8px 0 0; }
 <header class="hero">
 <div>
 <h1>Papierowe raporty spółek</h1>
-<p>Wybierz spółki z S&amp;P 500 i przygotuj osobną prośbę do każdej.</p>
+<p>Wybierz spółki z S&amp;P 500 oraz Russell 2000. Przygotuj osobną prośbę do każdej.</p>
 </div>
 <ul class="forms" aria-label="Dokumenty objęte prośbą">
 <li>10-K</li><li>10-Q</li><li>DEF 14A</li>
@@ -143,6 +147,8 @@ footer p { max-width: 720px; margin: 8px 0 0; }
 <h2 id="catalog-heading">Wybierz spółki</h2>
 <a id="queue-jump" class="jump" href="#request-heading" hidden></a>
 </div>
+<label for="index">Indeks</label>
+<select id="index"><option value="">Wszystkie spółki</option><option>S&amp;P 500</option><option>Russell 2000</option></select>
 <label for="query">Nazwa lub ticker</label>
 <input id="query" type="search" placeholder="np. Apple, MSFT lub BRK.B" autocomplete="off">
 <p class="hint">Kliknij spółkę, aby dodać ją do partii. Ponowne kliknięcie ją usuwa.</p>
@@ -201,11 +207,21 @@ footer p { max-width: 720px; margin: 8px 0 0; }
 <summary>Prywatność i dane katalogu</summary>
 <p>Strona przygotowuje treść wiadomości w przeglądarce. Dane adresowe trafiają do pliku partii albo do poczty, którą otworzysz. Pobrany plik partii zawiera adres pocztowy. Jeśli zaznaczysz opcję zapamiętania, adres zostanie w tej przeglądarce. Odznacz ją, aby go usunąć.</p>
 <p>Przycisk „Otwórz w Gmailu” przekazuje odbiorcę, temat i treść do okna tworzenia wiadomości Google. Hosting Cloudflare obsługuje połączenia ze stroną. Wysyłkę potwierdzasz samodzielnie w swojej poczcie.</p>
-<p>Katalog obejmuje skład S&amp;P 500 z 30 grudnia 2026 r. Link „Źródło adresu” znajduje się w podglądzie wiadomości. Dostępność papierowych raportów zależy od spółki.</p>
+<p>Skład S&amp;P 500 pochodzi z 30 grudnia 2026 r. Listę Russell 2000 przybliżają portfele ETF IWM, IWO i IWN z 31 grudnia 2026 r. Wpisany ręcznie e-mail IR pozostaje w partii do usunięcia spółki lub odświeżenia strony. Link „Źródło adresu” znajduje się w podglądzie wiadomości. Dostępność papierowych raportów zależy od spółki.</p>
 <p>Importer jest podpisany lokalnie. Przy pierwszym użyciu macOS może poprosić o dostęp do sterowania Apple Mail.</p>
 </details>
 </footer>
 </main>
+<dialog id="contact" aria-labelledby="contact-title">
+<form id="contact-form">
+<h2 id="contact-title"></h2>
+<div>Brak potwierdzonego adresu. Sprawdź e-mail na oficjalnej stronie spółki.</div>
+<a id="lookup" target="_blank" rel="noopener noreferrer">Szukaj kontaktu IR w Google ↗</a>
+<div><label for="recipient">E-mail działu relacji inwestorskich</label>
+<input id="recipient" type="email" required maxlength="254" autofocus autocomplete="off"></div>
+<div><button id="cancel" type="button">Anuluj</button> <button class="primary" type="submit">Dodaj do partii</button></div>
+</form>
+</dialog>
 <script id="catalog" type="application/json">__CONTACTS_JSON__</script>
 <script>
 "use strict";
@@ -236,8 +252,10 @@ const tickerKey = (value) => normalize(value).replace(/[. -]/g, "");
 
 function rankedMatches(value) {
   const key = normalize(value);
-  if (!key) return catalog;
-  return catalog.map((row) => {
+  const index = byId("index").value;
+  const rows = index ? catalog.filter(row => row[5] === index) : catalog;
+  if (!key) return rows;
+  return rows.map((row) => {
     const symbols = row[0].split("/").map(tickerKey);
     const name = normalize(row[1]);
     const symbol = tickerKey(key);
@@ -270,7 +288,7 @@ function renderResults(focusTicker) {
     button.className = "result";
     button.setAttribute("aria-label", ticker + " · " + name);
     button.setAttribute("aria-pressed", String(selected));
-    button.disabled = email === "-";
+
     const tickerLabel = document.createElement("span");
     tickerLabel.className = "ticker";
     tickerLabel.textContent = ticker;
@@ -280,7 +298,7 @@ function renderResults(focusTicker) {
     const indicator = document.createElement("span");
     indicator.className = "result-state";
     indicator.setAttribute("aria-hidden", "true");
-    indicator.textContent = button.disabled ? "Brak e-maila" : selected ? "✓ Dodano" : "+ Dodaj";
+    indicator.textContent = selected ? "✓ Dodano" : email === "-" ? "Wpisz e-mail" : "+ Dodaj";
     button.append(tickerLabel, nameLabel, indicator);
     button.addEventListener("click", () => toggleCompany(row));
     if (ticker === focusTicker) focusButton = button;
@@ -307,10 +325,38 @@ function removeCompany(row) {
   if (active === row) active = queue.values().next().value || null;
 }
 
+const contact = byId("contact");
+const recipient = byId("recipient");
+let pending;
+byId("cancel").addEventListener("click", () => contact.close());
+recipient.addEventListener("input", () => recipient.setCustomValidity(""));
+byId("contact-form").addEventListener("submit", event => {
+  event.preventDefault();
+  if (!/^[A-Za-z0-9._%+!'-]+@[A-Za-z0-9.-]+[.][A-Za-z]{2,}$/.test(recipient.value)) {
+    recipient.setCustomValidity("Podaj jeden adres e-mail zgodny z importerem Apple Mail.");
+    recipient.reportValidity();
+    return;
+  }
+  contact.close();
+  const row = [...pending];
+  row[2] = recipient.value;
+  toggleCompany(row);
+});
+
 function toggleCompany(row) {
-  if (row[2] === "-") return;
   if (queue.has(row[0])) {
-    removeCompany(row);
+    removeCompany(queue.get(row[0]));
+  } else if (queue.size >= 500) {
+    setStatus("Partia może zawierać do 500 wiadomości.");
+    return;
+  } else if (row[2] === "-") {
+    pending = row;
+    byId("contact-title").textContent = row[1];
+    byId("lookup").href = row[3];
+    recipient.value = "";
+    recipient.setCustomValidity("");
+    contact.showModal();
+    return;
   } else {
     queue.set(row[0], row);
     active = row;
@@ -378,11 +424,11 @@ function renderPreview() {
     return;
   }
   const [ticker, name, email, page, source] = active;
-  const sourceLink = document.createElement("a");
+  const sourceLink = document.createElement(source === "-" ? "span" : "a");
   sourceLink.href = source;
   sourceLink.target = "_blank";
   sourceLink.rel = "noopener noreferrer";
-  sourceLink.textContent = "Źródło adresu";
+  sourceLink.textContent = source === "-" ? "Adres wpisany ręcznie" : "Źródło adresu";
   details.append(document.createTextNode(ticker + " · " + name + " · " + email + " · "), sourceLink);
   if (ticker === "BRK.B") {
     const reportLink = document.createElement("a");
@@ -428,6 +474,7 @@ try {
     byId("remember").checked = true;
   }
 } catch {}
+byId("index").addEventListener("change", search);
 query.addEventListener("input", search);
 query.addEventListener("keydown", (event) => {
   if (event.key !== "Enter") return;

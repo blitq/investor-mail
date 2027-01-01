@@ -2,7 +2,7 @@
 
 Rozpakuj paczkę i wgraj pliki strony do tego samego katalogu na hostingu statycznym.
 
-- `index.html` zawiera całą stronę, katalog 500 spółek i generator wiadomości.
+- `index.html` zawiera całą stronę, katalog S&P 500 i Russell 2000 i generator wiadomości.
 - `Investor-Mail-Importer-macOS.zip` zawiera lokalny importer szkiców dla Apple Mail.
 - `_headers` ustawia nagłówki bezpieczeństwa na Cloudflare Pages. Na innej platformie ustaw odpowiadające nagłówki zgodnie z jej dokumentacją.
 

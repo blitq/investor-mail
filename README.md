@@ -1,12 +1,12 @@
 # Investor Mail
 
-Generator próśb o papierowe raporty spółek z S&P 500. Każda wiadomość jest po angielsku i obejmuje najnowszy Form 10-K, trzy ostatnie Form 10-Q i najnowszy Proxy Statement (DEF 14A).
+Generator próśb o papierowe raporty spółek z S&P 500 i Russell 2000. Każda wiadomość jest po angielsku i obejmuje najnowszy Form 10-K, trzy ostatnie Form 10-Q i najnowszy Proxy Statement (DEF 14A).
 
 **[Otwórz Investor Mail](https://autoinvestormail.dawidblitek.pl/)** · [Pobierz pliki na własny hosting](https://github.com/blitq/investor-mail/releases/latest)
 
 ## Użycie
 
-Wyszukaj spółki po nazwie lub tickerze, dodaj je do partii i wpisz adres pocztowy. Sprawdź odbiorców i treść w podglądzie.
+Wybierz indeks lub przeszukaj cały katalog po nazwie albo tickerze. Dodaj spółki do partii (do 500 wiadomości) i wpisz adres pocztowy. Jeśli widzisz „Wpisz e-mail”, sprawdź adres na oficjalnej stronie spółki i wpisz go dla tej partii. Sprawdź odbiorców i treść w podglądzie.
 
 | Program | Co zrobić |
 | --- | --- |
@@ -24,6 +24,10 @@ Wysyłkę zatwierdzasz w swoim programie pocztowym. Strona nie wymaga logowania 
 
 ## Katalog
 
-Katalog zawiera 500 spółek i 503 tickery. Skład pochodzi z [listy składników S&P 500](https://en.wikipedia.org/wiki/List_of_S%26P_500_companies) i został porównany z [publicznym wykazem portfela SPY](https://www.ssga.com/us/en/institutional/etfs/state-street-spdr-sp-500-etf-trust-spy) z 30 grudnia 2026 r.
+Katalog obejmuje 2449 spółek i 2462 tickery.
+
+**Russell 2000** obejmuje w katalogu 1949 spółek i 1959 tickerów. To przybliżenie na 31 grudnia 2026 r. na podstawie portfeli [IWM](https://www.ishares.com/us/products/239710/IWM), [IWO](https://www.ishares.com/us/products/239709/ishares-russell-2000-growth-etf) i [IWN](https://www.ishares.com/us/products/239712/ishares-russell-2000-value-etf). Skład funduszy może różnić się od oficjalnego indeksu FTSE Russell. Dla 9 spółek zapisano adres ze źródłem, dla pozostałych 1940 trzeba go podać samodzielnie.
+
+**S&P 500** obejmuje 500 spółek i 503 tickery. Skład pochodzi z [listy składników S&P 500](https://en.wikipedia.org/wiki/List_of_S%26P_500_companies) i został porównany z [publicznym wykazem portfela SPY](https://www.ssga.com/us/en/institutional/etfs/state-street-spdr-sp-500-etf-trust-spy) z 30 grudnia 2026 r.
 
 Katalog zawiera źródło każdego adresu. AT&T publikuje swój adres w sekcji dla inwestorów instytucjonalnych. Aktualność e-maila Berkshire Hathaway z 2020 r. pozostaje niepotwierdzona. [Proxy Berkshire z 2026 r.](https://www.berkshirehathaway.com/meet01/2026proxystatement.pdf#page=17) wskazuje adres pocztowy dla uprawnionych akcjonariuszy. Dostępność raportów drukowanych i warunki wysyłki zależą od spółki. Dostarczalność adresów nie była testowana przez wysyłkę.
