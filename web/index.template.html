@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="pl">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="Przygotuj prośby o papierowe raporty spółek z S&amp;P 500 oraz Russell 2000 i zapisz osobne szkice w Apple Mail.">
+<meta name="description" content="Request printed reports from S&amp;P 500 and Russell 2000 companies and save individual drafts in Apple Mail.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Investor Mail · S&P 500 i Russell 2000</title>
+<title>Investor Mail · S&P 500 and Russell 2000</title>
 <style>
 :root {
   color-scheme: light;
@@ -128,74 +128,74 @@ footer p { max-width: 720px; margin: 8px 0 0; }
 <div class="site-nav">
 <div class="wrap nav-inner">
 <div class="brand"><span class="brand-mark" aria-hidden="true">IM</span><span>Investor Mail</span></div>
-<a class="source" href="https://github.com/blitq/investor-mail" target="_blank" rel="noopener noreferrer">Kod na GitHubie</a>
+<a class="source" href="https://github.com/blitq/investor-mail" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
 </div>
 </div>
 <main class="wrap">
 <header class="hero">
 <div>
-<h1>Papierowe raporty spółek</h1>
-<p>Wybierz spółki z S&amp;P 500 oraz Russell 2000. Przygotuj osobną prośbę do każdej.</p>
+<h1>Request printed company reports</h1>
+<p>Choose companies from the S&amp;P 500 and Russell 2000 to prepare a separate request for each.</p>
 </div>
-<ul class="forms" aria-label="Dokumenty objęte prośbą">
+<ul class="forms" aria-label="Documents requested">
 <li>10-K</li><li>10-Q</li><li>DEF 14A</li>
 </ul>
 </header>
 <div class="layout">
 <section class="panel catalog-panel" aria-labelledby="catalog-heading">
 <div class="section-head">
-<h2 id="catalog-heading">Wybierz spółki</h2>
+<h2 id="catalog-heading">Choose companies</h2>
 <a id="queue-jump" class="jump" href="#request-heading" hidden></a>
 </div>
-<label for="index">Indeks</label>
-<select id="index"><option value="">Wszystkie spółki</option><option>S&amp;P 500</option><option>Russell 2000</option></select>
-<label for="query">Nazwa lub ticker</label>
-<input id="query" type="search" placeholder="np. Apple, MSFT lub BRK.B" autocomplete="off">
-<p class="hint">Kliknij spółkę, aby dodać ją do partii. Ponowne kliknięcie ją usuwa.</p>
-<ul id="companies" class="catalog-list" aria-label="Wyniki wyszukiwania"></ul>
-<p id="no-results" class="hint catalog-empty" hidden>Brak wyników. Spróbuj podać krótszą nazwę lub ticker.</p>
+<label for="index">Index</label>
+<select id="index"><option value="">All companies</option><option>S&amp;P 500</option><option>Russell 2000</option></select>
+<label for="query">Company name or ticker</label>
+<input id="query" type="search" placeholder="e.g. Apple, MSFT, or BRK.B" autocomplete="off">
+<p class="hint">Select a company to add it to the batch. Select it again to remove it.</p>
+<ul id="companies" class="catalog-list" aria-label="Search results"></ul>
+<p id="no-results" class="hint catalog-empty" hidden>No results. Try a shorter name or ticker.</p>
 <div class="pager">
-<button id="prev" type="button" aria-label="Poprzednia strona wyników">Poprzednia</button>
+<button id="prev" type="button" aria-label="Previous page of results">Previous</button>
 <p class="meta" id="count" aria-live="polite"></p>
-<button id="next" type="button" aria-label="Następna strona wyników">Następna</button>
+<button id="next" type="button" aria-label="Next page of results">Next</button>
 </div>
 </section>
 <section class="panel" aria-labelledby="request-heading">
 <div class="section-head">
-<h2 id="request-heading" tabindex="-1">Partia wiadomości</h2>
+<h2 id="request-heading" tabindex="-1">Draft batch</h2>
 <span class="count" id="queue-count" aria-live="polite">0</span>
 </div>
-<p class="hint" id="empty">Nie wybrano spółek.</p>
-<ul id="queue" class="queue" aria-label="Wybrane spółki"></ul>
-<p id="queue-notice" class="notice" hidden>E-mail Berkshire Hathaway jest niepotwierdzony. Instrukcja zamówienia jest w podglądzie tej wiadomości.</p>
+<p class="hint" id="empty">No companies selected.</p>
+<ul id="queue" class="queue" aria-label="Selected companies"></ul>
+<p id="queue-notice" class="notice" hidden>Berkshire Hathaway’s email address is unverified. See the draft preview for ordering instructions.</p>
 <form id="request">
-<h3>Adres do wysyłki raportów</h3>
+<h3>Mailing address for printed reports</h3>
 <div class="fields">
-<div><label for="name">Imię i nazwisko</label><input id="name" autocomplete="name" maxlength="160" required></div>
-<div><label for="street">Ulica i numer</label><input id="street" autocomplete="address-line1" maxlength="220" required></div>
-<div><label for="city">Kod i miejscowość</label><input id="city" maxlength="160" required></div>
-<div><label for="country">Kraj</label><input id="country" autocomplete="country-name" value="Poland" maxlength="100" required></div>
+<div><label for="name">Full name</label><input id="name" autocomplete="name" maxlength="160" required></div>
+<div><label for="street">Street address</label><input id="street" autocomplete="address-line1" maxlength="220" required></div>
+<div><label for="city">Postal code and city</label><input id="city" maxlength="160" required></div>
+<div><label for="country">Country</label><input id="country" autocomplete="country-name" value="Poland" maxlength="100" required></div>
 </div>
-<label class="check"><input id="recurring" type="checkbox"> Poproś o przyszłe wydania</label>
-<label class="check"><input id="remember" type="checkbox"> Zapamiętaj adres w tej przeglądarce</label>
+<label class="check"><input id="recurring" type="checkbox"> Request future editions</label>
+<label class="check"><input id="remember" type="checkbox"> Remember this address in this browser</label>
 <div class="batch">
 <div class="batch-actions">
-<button class="primary" id="export" type="submit" disabled>Pobierz partię do Apple Mail</button>
-<a href="./Investor-Mail-Importer-macOS.zip" download>Importer na Maca (ZIP)</a>
+<button class="primary" id="export" type="submit" disabled>Download Apple Mail batch</button>
+<a href="./Investor-Mail-Importer-macOS.zip" download>Mac importer (ZIP)</a>
 </div>
-<p class="hint">Otwórz pobrany plik partii w importerze. Każda spółka trafi do Szkiców jako osobna wiadomość.</p>
+<p class="hint">Open the downloaded batch in the importer. Each company gets a separate message in Drafts.</p>
 <p class="hint" id="status" role="status" hidden></p>
 </div>
 <details id="preview" class="preview" hidden>
-<summary id="preview-title">Podgląd wiadomości</summary>
+<summary id="preview-title">Draft preview</summary>
 <div id="details" class="details" hidden></div>
 <p id="notice" class="notice" hidden></p>
-<label for="message">Treść po angielsku</label>
+<label for="message">Message body</label>
 <textarea id="message" readonly spellcheck="false"></textarea>
 <div class="actions">
-<button id="open" type="button">Otwórz w poczcie</button>
-<button id="gmail-compose" type="button">Otwórz w Gmailu</button>
-<button id="copy" type="button">Kopiuj treść</button>
+<button id="open" type="button">Open in mail app</button>
+<button id="gmail-compose" type="button">Open in Gmail</button>
+<button id="copy" type="button">Copy message</button>
 </div>
 <p class="hint" id="preview-status" role="status" hidden></p>
 </details>
@@ -204,11 +204,11 @@ footer p { max-width: 720px; margin: 8px 0 0; }
 </div>
 <footer>
 <details>
-<summary>Prywatność i dane katalogu</summary>
-<p>Strona przygotowuje treść wiadomości w przeglądarce. Dane adresowe trafiają do pliku partii albo do poczty, którą otworzysz. Pobrany plik partii zawiera adres pocztowy. Jeśli zaznaczysz opcję zapamiętania, adres zostanie w tej przeglądarce. Odznacz ją, aby go usunąć.</p>
-<p>Przycisk „Otwórz w Gmailu” przekazuje odbiorcę, temat i treść do okna tworzenia wiadomości Google. Hosting Cloudflare obsługuje połączenia ze stroną. Wysyłkę potwierdzasz samodzielnie w swojej poczcie.</p>
-<p>Skład S&amp;P 500 pochodzi z 30 grudnia 2026 r. Listę Russell 2000 przybliżają portfele ETF IWM, IWO i IWN z 31 grudnia 2026 r. Wpisany ręcznie e-mail IR pozostaje w partii do usunięcia spółki lub odświeżenia strony. Link „Źródło adresu” znajduje się w podglądzie wiadomości. Dostępność papierowych raportów zależy od spółki.</p>
-<p>Importer jest podpisany lokalnie. Przy pierwszym użyciu macOS może poprosić o dostęp do sterowania Apple Mail.</p>
+<summary>Privacy and catalog data</summary>
+<p>Investor Mail prepares your drafts in your browser. Your mailing address is included in the downloaded batch or passed to the mail app you open. To keep the address in this browser, select the option to remember it. Clear that option to remove the saved address.</p>
+<p>Open in Gmail passes the recipient, subject, and message body to Gmail’s compose window. Cloudflare hosts this site and handles connections to it. You decide when to send the drafts from your mail app.</p>
+<p>The S&amp;P 500 list is dated December 30, 2026. The Russell 2000 list approximates index membership using IWM, IWO, and IWN holdings as of December 31, 2026. A manually entered investor relations email stays in the batch until you remove the company or refresh the page. The draft preview links to the email source when available. Printed report availability varies by company.</p>
+<p>The importer is signed locally. On first use, macOS may ask for permission to control Apple Mail.</p>
 </details>
 </footer>
 </main>
@@ -217,9 +217,9 @@ footer p { max-width: 720px; margin: 8px 0 0; }
 <h2 id="contact-title"></h2>
 <div id="contact-help"></div>
 <a id="lookup" target="_blank" rel="noopener noreferrer"></a>
-<div><label for="recipient">E-mail działu relacji inwestorskich</label>
+<div><label for="recipient">Investor relations email</label>
 <input id="recipient" type="email" required maxlength="254" autofocus autocomplete="off"></div>
-<div><button id="cancel" type="button">Anuluj</button> <button class="primary" type="submit">Dodaj do partii</button></div>
+<div><button id="cancel" type="button">Cancel</button> <button class="primary" type="submit">Add to batch</button></div>
 </form>
 </dialog>
 <script id="catalog" type="application/json">__CONTACTS_JSON__</script>
@@ -237,8 +237,8 @@ const status = byId("status");
 const addressFields = ["name", "street", "city", "country"].map(byId);
 const storageKey = "investor-mail.postal.v1";
 const contactNotes = {
-  "BRK.B": "E-mail opublikowano w 2020 r. Jego aktualność jest niepotwierdzona. Proxy z 2026 r. kieruje akcjonariuszy po 10-K pocztą do Corporate Secretary, Berkshire Hathaway Inc., 3555 Farnam Street, Omaha, NE 68131.",
-  "T": "AT&T publikuje ten adres na stronie kontaktowej IR dla inwestorów instytucjonalnych."
+  "BRK.B": "This email was published in 2020 and its current status is unverified. The 2026 proxy statement directs shareholders to request the 10-K by mail from the Corporate Secretary, Berkshire Hathaway Inc., 3555 Farnam Street, Omaha, NE 68131.",
+  "T": "AT&T lists this address on its investor relations contact page for institutional investors."
 };
 const queue = new Map();
 const pageSize = 6;
@@ -283,19 +283,19 @@ function contactLinkType(row) {
 
 const contactLinks = {
   page: {
-    action: "Strona IR",
-    help: "Brak potwierdzonego e-maila lub formularza. Sprawdź dostępne opcje kontaktu na stronie IR.",
-    link: "Otwórz oficjalną stronę IR ↗"
+    action: "IR website",
+    help: "No verified email or form is available. Check the investor relations website for contact options.",
+    link: "Open official IR website ↗"
   },
   form: {
-    action: "Kontakt IR",
-    help: "Brak potwierdzonego e-maila. Możesz skontaktować się ze spółką przez jej formularz.",
-    link: "Otwórz oficjalny formularz IR ↗"
+    action: "IR form",
+    help: "No verified email is available. You can contact the company using its official form.",
+    link: "Open official IR form ↗"
   },
   search: {
-    action: "Wpisz e-mail",
-    help: "Brak potwierdzonego adresu. Sprawdź e-mail na oficjalnej stronie spółki.",
-    link: "Szukaj kontaktu IR w Google ↗"
+    action: "Enter email",
+    help: "No verified email is available. Check the company’s official website for an address.",
+    link: "Search Google for an IR contact ↗"
   }
 };
 
@@ -322,9 +322,9 @@ function renderResults(focusTicker) {
     const indicator = document.createElement("span");
     indicator.className = "result-state";
     indicator.setAttribute("aria-hidden", "true");
-    let action = "+ Dodaj";
+    let action = "+ Add";
     if (email === "-") action = contactLinks[contactLinkType(row)].action;
-    indicator.textContent = selected ? "✓ Dodano" : action;
+    indicator.textContent = selected ? "✓ Added" : action;
     button.append(tickerLabel, nameLabel, indicator);
     button.addEventListener("click", () => toggleCompany(row));
     if (ticker === focusTicker) focusButton = button;
@@ -336,8 +336,8 @@ function renderResults(focusTicker) {
   byId("prev").disabled = pageIndex === 0;
   byId("next").disabled = start + pageSize >= matches.length;
   byId("count").textContent = matches.length
-    ? (start + 1) + "–" + (start + found.length) + " z " + matches.length
-    : "0 wyników";
+    ? (start + 1) + "–" + (start + found.length) + " of " + matches.length
+    : "0 results";
   focusButton?.focus({preventScroll: true});
 }
 
@@ -359,7 +359,7 @@ recipient.addEventListener("input", () => recipient.setCustomValidity(""));
 byId("contact-form").addEventListener("submit", event => {
   event.preventDefault();
   if (!/^[A-Za-z0-9._%+!'-]+@[A-Za-z0-9.-]+[.][A-Za-z]{2,}$/.test(recipient.value)) {
-    recipient.setCustomValidity("Podaj jeden adres e-mail zgodny z importerem Apple Mail.");
+    recipient.setCustomValidity("Enter a single email address accepted by the Apple Mail importer.");
     recipient.reportValidity();
     return;
   }
@@ -386,7 +386,7 @@ function toggleCompany(row) {
     contact.showModal();
     return;
   } else if (queue.size >= 500) {
-    setStatus("Partia może zawierać do 500 wiadomości.");
+    setStatus("A batch can contain up to 500 drafts.");
     return;
   } else {
     queue.set(row[0], row);
@@ -401,7 +401,7 @@ function renderQueue(focusTicker) {
   byId("queue-count").textContent = String(queue.size);
   const jump = byId("queue-jump");
   jump.hidden = !queue.size;
-  jump.textContent = "Do partii (" + queue.size + ")";
+  jump.textContent = "Go to batch (" + queue.size + ")";
   byId("queue-notice").hidden = !queue.has("BRK.B");
   byId("export").disabled = !queue.size;
   byId("empty").hidden = !!queue.size;
@@ -422,8 +422,8 @@ function renderQueue(focusTicker) {
     const remove = document.createElement("button");
     remove.type = "button";
     remove.className = "remove";
-    remove.textContent = "Usuń";
-    remove.setAttribute("aria-label", "Usuń " + row[1]);
+    remove.textContent = "Remove";
+    remove.setAttribute("aria-label", "Remove " + row[1]);
     remove.addEventListener("click", () => {
       removeCompany(row);
       setStatus("");
@@ -440,7 +440,7 @@ function renderQueue(focusTicker) {
 }
 function renderPreview() {
   byId("preview").hidden = !active;
-  byId("preview-title").textContent = active ? "Podgląd wiadomości · " + active[0] : "Podgląd wiadomości";
+  byId("preview-title").textContent = active ? "Draft preview · " + active[0] : "Draft preview";
   setStatus("", byId("preview-status"));
   details.hidden = !active;
   notice.hidden = !active || !contactNotes[active[0]];
@@ -451,7 +451,7 @@ function renderPreview() {
   byId("copy").disabled = !active;
   if (!active) {
     message.value = "";
-    message.placeholder = "Dodaj spółkę, aby zobaczyć treść.";
+    message.placeholder = "Add a company to preview its draft.";
     return;
   }
   const [ticker, name, email, page, source] = active;
@@ -459,14 +459,14 @@ function renderPreview() {
   sourceLink.href = source;
   sourceLink.target = "_blank";
   sourceLink.rel = "noopener noreferrer";
-  sourceLink.textContent = source === "-" ? "Adres wpisany ręcznie" : "Źródło adresu";
+  sourceLink.textContent = source === "-" ? "Manually entered email" : "Email source";
   details.append(document.createTextNode(ticker + " · " + name + " · " + email + " · "), sourceLink);
   if (ticker === "BRK.B") {
     const reportLink = document.createElement("a");
     reportLink.href = page;
     reportLink.target = "_blank";
     reportLink.rel = "noopener noreferrer";
-    reportLink.textContent = "Instrukcja zamówienia 10-K";
+    reportLink.textContent = "How to request the 10-K";
     details.append(document.createTextNode(" · "), reportLink);
   }
   message.value = makeDraft(active).body;
@@ -494,7 +494,7 @@ function saveAddress() {
   } catch {
     if (byId("remember").checked) {
       byId("remember").checked = false;
-      setStatus("Ta przeglądarka nie pozwala zapisać adresu dla tej strony.");
+      setStatus("This browser does not allow this site to save your address.");
     }
   }
 }
@@ -533,7 +533,7 @@ form.addEventListener("input", renderPreview);
 form.addEventListener("change", saveAddress);
 function addressReady() {
   if (form.reportValidity() && addressFields.every((field) => field.value.trim())) return true;
-  setStatus("Uzupełnij cały adres pocztowy.");
+  setStatus("Enter your full mailing address.");
   return false;
 }
 byId("open").addEventListener("click", () => {
@@ -542,7 +542,7 @@ byId("open").addEventListener("click", () => {
   const recipient = encodeURIComponent(draft.to).replace("%40", "@");
   window.location.href = "mailto:" + recipient + "?subject=" + encodeURIComponent(draft.subject) +
     "&body=" + encodeURIComponent(draft.body.replace(/\n/g, "\r\n"));
-  setStatus("Jeśli poczta się nie otworzyła, możesz skopiować treść.", byId("preview-status"));
+  setStatus("If your mail app did not open, you can copy the message.", byId("preview-status"));
 });
 byId("gmail-compose").addEventListener("click", () => {
   if (!active || !addressReady()) return;
@@ -558,20 +558,20 @@ form.addEventListener("submit", (event) => {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = "Investor-Mail-szkice.json";
+  link.download = "Investor-Mail-drafts.json";
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-  setStatus("Pobrano partię (" + drafts.length + "). Wskaż ten plik w importerze Apple Mail.");
+  setStatus("Batch downloaded (" + drafts.length + "). Open the file in the Apple Mail importer.");
 });
 byId("copy").addEventListener("click", async () => {
   if (!active) return;
   try {
     await navigator.clipboard.writeText(message.value);
-    setStatus("Skopiowano treść wiadomości.", byId("preview-status"));
+    setStatus("Message copied.", byId("preview-status"));
   } catch {
     message.focus();
     message.select();
-    setStatus("Treść jest zaznaczona. Skopiuj ją skrótem ⌘C lub Ctrl+C.", byId("preview-status"));
+    setStatus("The message is selected. Press ⌘C or Ctrl+C to copy it.", byId("preview-status"));
   }
 });
 search();

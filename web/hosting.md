@@ -15,7 +15,7 @@ Przycisk **Otwórz w Gmailu** przygotowuje jedną wiadomość w interfejsie Gmai
 ## Wiele szkiców w Apple Mail
 
 1. Wyszukaj spółkę po nazwie lub tickerze i kliknij jej wiersz, aby dodać ją do partii. Możesz zmienić wyszukiwanie i dodawać kolejne spółki. Kliknięcie nazwy spółki w partii otwiera podgląd jej wiadomości.
-2. Uzupełnij adres pocztowy. Kliknij „Pobierz partię do Apple Mail”.
+2. Uzupełnij adres pocztowy. Kliknij „Download Apple Mail batch”.
 3. Rozpakuj ZIP importera. Otwórz `Investor Mail Importer.app` i wybierz pobrany plik JSON lub przeciągnij ten plik na ikonę importera.
 4. Potwierdź zapis szkiców. Gdy macOS zapyta o dostęp importera do Mail, zezwól, aby importer mógł zapisać wiadomości.
 5. Otwórz Szkice w Apple Mail. Każda spółka ma osobną wiadomość do sprawdzenia przed wysyłką.
