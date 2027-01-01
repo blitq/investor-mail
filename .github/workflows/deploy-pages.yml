@@ -18,6 +18,9 @@ jobs:
     if: github.repository == 'blitq/investor-mail' && github.ref == 'refs/heads/main'
     runs-on: macos-15
     timeout-minutes: 15
+    outputs:
+      page_sha256: ${{ steps.build.outputs.page_sha256 }}
+      page_prefix_bytes: ${{ steps.build.outputs.page_prefix_bytes }}
     environment:
       name: cloudflare-pages
       url: https://autoinvestormail.dawidblitek.pl/
@@ -40,6 +43,7 @@ jobs:
           package-manager-cache: false
 
       - name: Build and verify static files
+        id: build
         shell: bash
         run: |
           set -euo pipefail
@@ -48,6 +52,14 @@ jobs:
           ./web/package-macos.sh "$PWD/dist/Investor-Mail-Importer-macOS.zip"
           unzip -tq dist/Investor-Mail-Importer-macOS.zip
           printf '%s\n' "$GITHUB_SHA" > dist/revision.txt
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          from hashlib import sha256
+          from pathlib import Path
+
+          prefix = Path("dist/index.html").read_bytes().partition(b"</body>")[0]
+          print(f"page_sha256={sha256(prefix).hexdigest()}")
+          print(f"page_prefix_bytes={len(prefix)}")
+          PY
 
       - name: Install pinned Wrangler
         shell: bash
@@ -91,4 +103,58 @@ jobs:
             sleep 5
           done
           echo "::error::The Pages hostname did not serve the expected revision and assets."
+          exit 1
+
+  verify-public-domain:
+    name: Verify the public domain
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions: {}
+    steps:
+      - name: Check the published commit and homepage
+        env:
+          PAGE_SHA256: ${{ needs.deploy.outputs.page_sha256 }}
+          PAGE_PREFIX_BYTES: ${{ needs.deploy.outputs.page_prefix_bytes }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          base_url=https://autoinvestormail.dawidblitek.pl
+          check_dir="$(mktemp -d)"
+          trap 'rm -rf "$check_dir"' EXIT
+          printf '%s\n' "$GITHUB_SHA" > "$check_dir/expected-revision"
+
+          fetch() {
+            local path="$1"
+            local file="$2"
+            local status
+            : > "$check_dir/headers"
+            if status=$(curl --silent --show-error --max-time 10 --proto '=https' \
+                --dump-header "$check_dir/headers" --output "$file" \
+                --write-out '%{http_code}' "$base_url/$path") && [[ "$status" == 200 ]]; then
+              return 0
+            fi
+            echo "GET /${path}: HTTP ${status:-000}"
+            grep -Ei '^(cf-ray|cf-mitigated):' "$check_dir/headers" || true
+            return 1
+          }
+
+          for attempt in {1..6}; do
+            echo "Public domain check $attempt of 6"
+            if fetch revision.txt "$check_dir/revision"; then
+              if ! cmp -s "$check_dir/expected-revision" "$check_dir/revision"; then
+                echo "revision.txt does not match $GITHUB_SHA."
+              elif fetch '' "$check_dir/index"; then
+                # Cloudflare can append its security script before the closing body tag.
+                served_hash=$(head -c "$PAGE_PREFIX_BYTES" "$check_dir/index" | sha256sum)
+                if [[ "${served_hash%% *}" == "$PAGE_SHA256" ]]; then
+                  echo "$base_url serves commit $GITHUB_SHA and the expected homepage."
+                  exit 0
+                fi
+                echo "The homepage does not match the deployed build."
+              fi
+            fi
+            if [[ "$attempt" != 6 ]]; then sleep 5; fi
+          done
+          echo "::error::The public domain could not be verified for commit $GITHUB_SHA. See the HTTP status and Cloudflare Ray ID above."
           exit 1
