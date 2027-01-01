@@ -26,7 +26,7 @@ Wysyłkę zatwierdzasz w swoim programie pocztowym. Strona nie wymaga logowania 
 
 Katalog obejmuje 2449 spółek i 2462 tickery.
 
-**Russell 2000** obejmuje w katalogu 1949 spółek i 1959 tickerów. To przybliżenie na 31 grudnia 2026 r. na podstawie portfeli [IWM](https://www.ishares.com/us/products/239710/IWM), [IWO](https://www.ishares.com/us/products/239709/ishares-russell-2000-growth-etf) i [IWN](https://www.ishares.com/us/products/239712/ishares-russell-2000-value-etf). Skład funduszy może różnić się od oficjalnego indeksu FTSE Russell. Dla 9 spółek zapisano adres ze źródłem, dla pozostałych 1940 trzeba go podać samodzielnie.
+**Russell 2000** obejmuje w katalogu 1949 spółek i 1959 tickerów. To przybliżenie na 31 grudnia 2026 r. na podstawie portfeli [IWM](https://www.ishares.com/us/products/239710/IWM), [IWO](https://www.ishares.com/us/products/239709/ishares-russell-2000-growth-etf) i [IWN](https://www.ishares.com/us/products/239712/ishares-russell-2000-value-etf). Skład funduszy może różnić się od oficjalnego indeksu FTSE Russell. Dla 871 spółek zapisano opublikowany adres IR wraz ze źródłem. Dla pozostałych 1078 adres trzeba podać samodzielnie.
 
 **S&P 500** obejmuje 500 spółek i 503 tickery. Skład pochodzi z [listy składników S&P 500](https://en.wikipedia.org/wiki/List_of_S%26P_500_companies) i został porównany z [publicznym wykazem portfela SPY](https://www.ssga.com/us/en/institutional/etfs/state-street-spdr-sp-500-etf-trust-spy) z 30 grudnia 2026 r.
 
