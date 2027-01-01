@@ -17,7 +17,13 @@ on contactsList()
 			set fieldsList to my splitText(contents of rowText, tab)
 			set {tickers, firm, emailAddr, irURL, sourceURL} to fieldsList
 			if emailAddr is "-" then
-				set statusText to "  •  kontakt w serwisie WWW"
+				if irURL starts with "https://www.google.com/search?" then
+					set statusText to "  •  wyszukaj kontakt IR"
+				else if sourceURL is "ir-page" then
+					set statusText to "  •  strona IR"
+				else
+					set statusText to "  •  formularz IR"
+				end if
 			else
 				set statusText to "  •  " & emailAddr
 			end if
@@ -106,7 +112,7 @@ on run
 	set companyRows to my contactsList()
 	set extra to "+  Dodaj inną spółkę"
 	repeat
-		set queryText to text returned of (display dialog "Wpisz nazwę lub ticker. Kilka tickerów oddziel przecinkami. Puste pole wyświetli cały S&P 500." default answer "" with title "Investor Mail" buttons {"Anuluj", "Szukaj"} default button 2 cancel button 1)
+		set queryText to text returned of (display dialog "Wpisz nazwę lub ticker. Kilka tickerów oddziel przecinkami. Puste pole wyświetli cały katalog S&P 500 i Russell 2000." default answer "" with title "Investor Mail" buttons {"Anuluj", "Szukaj"} default button 2 cancel button 1)
 		set foundRows to my matchingRows(companyRows, queryText)
 		set labels to {}
 		repeat with r in foundRows
@@ -132,7 +138,7 @@ on run
 				if item 1 of companyRow is (contents of r) then
 					set {rowLabel, firm, emailAddr, irURL, sourceURL, tickers} to contents of companyRow
 					if emailAddr is "-" then
-						set end of webTargets to {firm, irURL}
+						set end of webTargets to {firm, irURL, sourceURL}
 					else
 						set end of targets to {firm, emailAddr}
 						set summaryText to summaryText & firm & " — " & emailAddr & return
@@ -163,8 +169,15 @@ on run
 		end try
 	end repeat
 	repeat with t in webTargets
-		set {firm, irURL} to contents of t
-		set r to button returned of (display dialog firm & return & return & "Brak potwierdzonego adresu e-mail IR. Skopiuj treść prośby i otwórz stronę spółki, aby wkleić ją do formularza lub wiadomości." buttons {"Pomiń", "Skopiuj i otwórz"} default button 2 with title "Investor Mail")
+		set {firm, irURL, sourceURL} to contents of t
+		if irURL starts with "https://www.google.com/search?" then
+			set contactInstruction to "Skopiuj treść prośby i wyszukaj oficjalną stronę spółki. Sprawdź kontakt przed wysłaniem."
+		else if sourceURL is "ir-page" then
+			set contactInstruction to "Skopiuj treść prośby i sprawdź opcje kontaktu na oficjalnej stronie IR spółki."
+		else
+			set contactInstruction to "Skopiuj treść prośby i otwórz oficjalny formularz IR spółki."
+		end if
+		set r to button returned of (display dialog firm & return & return & "Brak potwierdzonego adresu e-mail IR. " & contactInstruction buttons {"Pomiń", "Skopiuj i otwórz"} default button 2 with title "Investor Mail")
 		if r is "Skopiuj i otwórz" then
 			set the clipboard to my mailText(firm, item 1 of profileData, item 2 of profileData, recurring)
 			open location irURL
