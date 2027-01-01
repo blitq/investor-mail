@@ -275,9 +275,29 @@ function search() {
   renderResults();
 }
 
-function hasContactForm(row) {
-  return row[2] === "-" && !row[3].startsWith("https://www.google.com/search?");
+function contactLinkType(row) {
+  if (row[4] === "ir-page") return "page";
+  if (row[3].startsWith("https://www.google.com/search?")) return "search";
+  return "form";
 }
+
+const contactLinks = {
+  page: {
+    action: "Strona IR",
+    help: "Brak potwierdzonego e-maila lub formularza. Sprawdź dostępne opcje kontaktu na stronie IR.",
+    link: "Otwórz oficjalną stronę IR ↗"
+  },
+  form: {
+    action: "Kontakt IR",
+    help: "Brak potwierdzonego e-maila. Możesz skontaktować się ze spółką przez jej formularz.",
+    link: "Otwórz oficjalny formularz IR ↗"
+  },
+  search: {
+    action: "Wpisz e-mail",
+    help: "Brak potwierdzonego adresu. Sprawdź e-mail na oficjalnej stronie spółki.",
+    link: "Szukaj kontaktu IR w Google ↗"
+  }
+};
 
 function renderResults(focusTicker) {
   const start = pageIndex * pageSize;
@@ -303,7 +323,7 @@ function renderResults(focusTicker) {
     indicator.className = "result-state";
     indicator.setAttribute("aria-hidden", "true");
     let action = "+ Dodaj";
-    if (email === "-") action = hasContactForm(row) ? "Kontakt IR" : "Wpisz e-mail";
+    if (email === "-") action = contactLinks[contactLinkType(row)].action;
     indicator.textContent = selected ? "✓ Dodano" : action;
     button.append(tickerLabel, nameLabel, indicator);
     button.addEventListener("click", () => toggleCompany(row));
@@ -346,6 +366,7 @@ byId("contact-form").addEventListener("submit", event => {
   contact.close();
   const row = [...pending];
   row[2] = recipient.value;
+  row[4] = "-";
   toggleCompany(row);
 });
 
@@ -355,13 +376,11 @@ function toggleCompany(row) {
   } else if (row[2] === "-") {
     pending = row;
     byId("contact-title").textContent = row[1];
-    const formAvailable = hasContactForm(row);
-    byId("contact-help").textContent = formAvailable
-      ? "Brak potwierdzonego e-maila. Możesz skontaktować się ze spółką przez jej formularz."
-      : "Brak potwierdzonego adresu. Sprawdź e-mail na oficjalnej stronie spółki.";
+    const contactLink = contactLinks[contactLinkType(row)];
+    byId("contact-help").textContent = contactLink.help;
     const lookup = byId("lookup");
     lookup.href = row[3];
-    lookup.textContent = formAvailable ? "Otwórz oficjalny formularz IR ↗" : "Szukaj kontaktu IR w Google ↗";
+    lookup.textContent = contactLink.link;
     recipient.value = "";
     recipient.setCustomValidity("");
     contact.showModal();

@@ -33,8 +33,8 @@ TSV jest w UTF-8. Układ kolumn jest następujący.
 | 1 | Ticker lub tickery oddzielone ukośnikiem dla klas akcji reprezentujących jedną spółkę. |
 | 2 | Nazwa spółki. |
 | 3 | Jeden adres e-mail. Znak `-` oznacza brak adresu i wymaga ręcznego uzupełnienia w przeglądarce przed dodaniem do partii. |
-| 4 | Strona spółki lub instrukcja dla akcjonariuszy. Jeśli brakuje e-maila, użyj bezpośredniego linku do oficjalnego formularza IR. Link do wyszukiwania w Google umożliwia dalsze szukanie kontaktu. |
-| 5 | Źródło adresu e-mail lub `-`, gdy adresu brak. |
+| 4 | Strona spółki lub instrukcja dla akcjonariuszy. Jeśli brakuje e-maila, użyj bezpośredniego linku do oficjalnego formularza IR lub strony inwestorskiej spółki. Link do wyszukiwania w Google umożliwia dalsze szukanie kontaktu. |
+| 5 | Źródło adresu e-mail. Przy braku e-maila wpisz `ir-page`, jeśli kolumna 4 prowadzi do strony inwestorskiej, albo `-` przy formularzu lub wyszukiwarce. |
 
 Przy aktualizacji użyj oficjalnej strony IR, opublikowanego raportu lub komunikatu. Zachowaj źródło adresu. Jeżeli spółka posiada kilka tickerów, zachowaj jeden wpis dla emitenta. Po zmianie przebuduj stronę i sprawdź wyszukiwanie oraz odbiorcę w podglądzie wiadomości.
 
@@ -42,7 +42,7 @@ Przy aktualizacji użyj oficjalnej strony IR, opublikowanego raportu lub komunik
 
 Stan na 31 grudnia 2026 r. jest przybliżeniem na podstawie portfeli ETF. Przy odtwarzaniu listy połącz pozycje Equity z plików iShares IWM, IWO i IWN z tego samego dnia. Ujednolić zapis klas akcji można przez zamianę spacji na kropkę. Pomiń tickery z IWB (Russell 1000, w tym TEM), warranty (ENVXW) i pozycje spoza [wykazu Nasdaq Trader](https://www.nasdaqtrader.com/dynamic/SymDir/nasdaqtraded.txt). W tej wersji IWO i IWN uzupełniają IWM o GWRS i OPAL. Nazwy pochodzą z pola Security Name po usunięciu opisów instrumentów. Połącz klasy akcji tego samego emitenta i zachowaj zweryfikowane kontakty. Sprawdź różnice między funduszami oraz zmiany tickerów przed podmianą pliku.
 
-Budowanie strony dopisuje nazwę indeksu na podstawie pliku i sprawdza unikalność tickerów. Skrypt macOS łączy oba pliki w jeden zasób. Każdy TSV musi kończyć się znakiem nowej linii. Oryginalna aplikacja macOS dla brakujących kontaktów oferuje skopiowanie treści i otwarcie oficjalnego formularza IR albo wyszukiwarki, zgodnie z linkiem w katalogu.
+Budowanie strony dopisuje nazwę indeksu na podstawie pliku i sprawdza unikalność tickerów. Skrypt macOS łączy oba pliki w jeden zasób. Każdy TSV musi kończyć się znakiem nowej linii. Oryginalna aplikacja macOS dla brakujących kontaktów oferuje skopiowanie treści i otwarcie oficjalnego formularza IR, strony IR albo wyszukiwarki, zgodnie z linkiem w katalogu.
 
 ## Wdrożenie
 

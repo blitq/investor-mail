@@ -19,6 +19,8 @@ on contactsList()
 			if emailAddr is "-" then
 				if irURL starts with "https://www.google.com/search?" then
 					set statusText to "  •  wyszukaj kontakt IR"
+				else if sourceURL is "ir-page" then
+					set statusText to "  •  strona IR"
 				else
 					set statusText to "  •  formularz IR"
 				end if
@@ -136,7 +138,7 @@ on run
 				if item 1 of companyRow is (contents of r) then
 					set {rowLabel, firm, emailAddr, irURL, sourceURL, tickers} to contents of companyRow
 					if emailAddr is "-" then
-						set end of webTargets to {firm, irURL}
+						set end of webTargets to {firm, irURL, sourceURL}
 					else
 						set end of targets to {firm, emailAddr}
 						set summaryText to summaryText & firm & " — " & emailAddr & return
@@ -167,9 +169,11 @@ on run
 		end try
 	end repeat
 	repeat with t in webTargets
-		set {firm, irURL} to contents of t
+		set {firm, irURL, sourceURL} to contents of t
 		if irURL starts with "https://www.google.com/search?" then
 			set contactInstruction to "Skopiuj treść prośby i wyszukaj oficjalną stronę spółki. Sprawdź kontakt przed wysłaniem."
+		else if sourceURL is "ir-page" then
+			set contactInstruction to "Skopiuj treść prośby i sprawdź opcje kontaktu na oficjalnej stronie IR spółki."
 		else
 			set contactInstruction to "Skopiuj treść prośby i otwórz oficjalny formularz IR spółki."
 		end if
