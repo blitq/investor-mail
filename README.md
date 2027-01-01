@@ -6,7 +6,7 @@ Generator próśb o papierowe raporty spółek z S&P 500 i Russell 2000. Każda 
 
 ## Użycie
 
-Wybierz indeks lub przeszukaj cały katalog po nazwie albo tickerze. Dodaj spółki do partii (do 500 wiadomości) i wpisz adres pocztowy. „Kontakt IR” otwiera okno z linkiem do oficjalnego formularza spółki. „Strona IR” prowadzi do oficjalnej sekcji inwestorskiej. Jeśli znasz adres e-mail, możesz wpisać go dla tej partii. „Wpisz e-mail” umożliwia wyszukanie kontaktu. Sprawdź odbiorców i treść w podglądzie.
+Wybierz indeks lub przeszukaj cały katalog po nazwie albo tickerze. Dodaj spółki do partii (do 500 wiadomości) i wpisz adres pocztowy. „IR form” otwiera okno z linkiem do oficjalnego formularza spółki. „IR website” prowadzi do oficjalnej sekcji inwestorskiej. Jeśli znasz adres e-mail, możesz wpisać go dla tej partii. „Enter email” umożliwia wyszukanie kontaktu. Sprawdź odbiorców i treść w podglądzie.
 
 | Program | Co zrobić |
 | --- | --- |
